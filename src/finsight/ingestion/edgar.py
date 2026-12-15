@@ -45,12 +45,19 @@ class Filing:
 
     @property
     def fiscal_year(self) -> int:
-        """Calendar year of the period end (falls back to the filing year).
+        """Fiscal year of the filing.
 
-        Note: companies whose fiscal year ends in January label years differently
-        (e.g. FY2024 ending Jan 2025). We keep ``period_end`` so this can be refined.
+        Normally the calendar year of the period end. 52/53-week filers (for example
+        Johnson & Johnson) can end a year in the first days of January; that period
+        belongs to the previous year (period end 2023-01-01 is fiscal 2022). Retailers
+        ending in late January keep the period-end year.
         """
-        return int((self.period_end or self.filing_date)[:4])
+        if not self.period_end:
+            return int(self.filing_date[:4])
+        year, month, day = (int(part) for part in self.period_end.split("-"))
+        if month == 1 and day <= 7:
+            return year - 1
+        return year
 
     @property
     def url(self) -> str:
