@@ -85,27 +85,53 @@ def _tidy_row(row: str) -> str:
     return re.sub(r" \| %", "%", row)
 
 
+def _heading_runs(text: str) -> list[tuple[str, int]]:
+    """Return ``(item_id, start_offset)`` for each run of headings of the same item.
+
+    Some filings (Microsoft's, for example) repeat a bare "Item 7" line at the top of every
+    page. Consecutive headings of the same item are therefore merged into one run that
+    starts at the first of them; otherwise each page would count as its own tiny section.
+    """
+    runs: list[tuple[str, int]] = []
+    for match in _ITEM_RE.finditer(text):
+        item = match.group(1).upper()
+        if runs and runs[-1][0] == item:
+            continue
+        runs.append((item, match.start()))
+    return runs
+
+
 def split_sections(text: str, keep: frozenset[str] | None = None) -> dict[str, str]:
     """Split 10-K text into ``{item_id: body}`` (for example ``"1A"`` -> risk factors).
 
     The table of contents also contains "Item X" lines, but those spans are tiny, so for
-    every item we keep the *longest* span between its heading and the next heading.
+    every item we keep the *longest* span between its heading and the next different item.
+    Repeated running headers inside a section are merged (see :func:`_heading_runs`).
 
     Args:
         text: Output of :func:`html_to_text`.
         keep: If given, only these item ids are returned.
     """
-    matches = list(_ITEM_RE.finditer(text))
+    runs = _heading_runs(text)
     best: dict[str, str] = {}
-    for i, match in enumerate(matches):
-        end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
-        body = text[match.start() : end].strip()
-        item = match.group(1).upper()
+    for i, (item, start) in enumerate(runs):
+        end = runs[i + 1][1] if i + 1 < len(runs) else len(text)
+        body = text[start:end].strip()
         if len(body) > len(best.get(item, "")):
             best[item] = body
     if keep is not None:
         best = {k: v for k, v in best.items() if k in keep}
     return best
+
+
+def describe_headings(text: str) -> list[tuple[str, int, int]]:
+    """Debug helper: ``(item_id, line_number, words_in_span)`` for every heading run."""
+    runs = _heading_runs(text)
+    rows: list[tuple[str, int, int]] = []
+    for i, (item, start) in enumerate(runs):
+        end = runs[i + 1][1] if i + 1 < len(runs) else len(text)
+        rows.append((item, text.count("\n", 0, start) + 1, len(text[start:end].split())))
+    return rows
 
 
 def select_sections(

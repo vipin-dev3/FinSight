@@ -95,6 +95,10 @@ class VectorIndex:
             )
         return len(chunks)
 
+    def delete_filing(self, accession: str) -> None:
+        """Remove every chunk of one filing (used before re-ingesting it)."""
+        self._collection.delete(where={"accession": accession})
+
     def search(
         self,
         query: str,

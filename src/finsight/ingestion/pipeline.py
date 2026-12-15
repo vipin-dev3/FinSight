@@ -54,6 +54,7 @@ def ingest_filings(
             sections = {"FULL": text}
             stats.filings_without_sections += 1
         chunks = build_chunks(filing, sections, max_words=max_words, overlap_words=overlap_words)
+        index.delete_filing(filing.accession)  # re-ingesting replaces old chunks exactly
         stats.chunks_indexed += index.upsert(chunks)
         stats.filings_processed += 1
         logger.info(

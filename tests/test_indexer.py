@@ -11,7 +11,13 @@ from .conftest import HashEmbedder
 
 
 def make_chunk(
-    chunk_id: str, text: str, *, ticker: str = "ACME", year: int = 2024, section: str = "1A"
+    chunk_id: str,
+    text: str,
+    *,
+    ticker: str = "ACME",
+    year: int = 2024,
+    section: str = "1A",
+    accession: str = "acc",
 ) -> Chunk:
     return Chunk(
         id=chunk_id,
@@ -20,7 +26,7 @@ def make_chunk(
         fiscal_year=year,
         section=section,
         section_title="Risk Factors",
-        accession="acc",
+        accession=accession,
         source_url="https://example.com",
         chunk_index=0,
     )
@@ -70,3 +76,19 @@ def test_metadata_filters(tmp_path: Path, embedder: HashEmbedder) -> None:
 
 def test_empty_index_returns_no_hits(tmp_path: Path, embedder: HashEmbedder) -> None:
     assert VectorIndex(tmp_path / "empty", embedder).search("anything") == []
+
+
+def test_delete_filing_removes_only_that_filings_chunks(
+    tmp_path: Path, embedder: HashEmbedder
+) -> None:
+    index = VectorIndex(tmp_path / "chroma", embedder)
+    index.upsert(
+        [
+            make_chunk("a1", "alpha text one", accession="A"),
+            make_chunk("a2", "alpha text two", accession="A"),
+            make_chunk("b1", "beta text one", accession="B"),
+        ]
+    )
+    index.delete_filing("A")
+    assert index.count() == 1
+    assert [h.id for h in index.search("text", k=5)] == ["b1"]

@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
-from finsight.ingestion.parser import html_to_text, select_sections, split_sections
+from finsight.ingestion.parser import (
+    describe_headings,
+    html_to_text,
+    select_sections,
+    split_sections,
+)
 
 from .conftest import SAMPLE_HTML
 
@@ -92,3 +97,46 @@ def test_small_tail_is_not_treated_as_annual_report() -> None:
     sections, used = select_sections(html_to_text(wrapper_html(tail_paragraphs=2)))
     assert used is False
     assert "AR" not in sections
+
+
+def running_header_html(pages_per_item: int = 4) -> str:
+    """A filing that repeats a bare 'Item N' line at the top of every page (like Microsoft's)."""
+    filler = " ".join(["business revenue customers products"] * 6)
+
+    def pages(item: str, title: str, tag: str) -> str:
+        out = f"<div>Item {item}. {title}</div>"
+        for page in range(pages_per_item):
+            out += f"<div>Item {item}</div><p>{tag} page {page} marker{tag}{page}. {filler}</p>"
+        return out
+
+    toc = "".join(f"<div>Item {i}</div>" for i in ("1", "1A", "7"))
+    return (
+        "<html><body>"
+        f"<div>TABLE OF CONTENTS</div>{toc}"
+        + pages("1", "Business", "BIZ")
+        + pages("1A", "Risk Factors", "RISK")
+        + pages("7", "Management's Discussion and Analysis", "MDA")
+        + "</body></html>"
+    )
+
+
+def test_running_page_headers_do_not_split_a_section() -> None:
+    sections = split_sections(html_to_text(running_header_html()))
+    for page in range(4):
+        assert f"markerBIZ{page}" in sections["1"]
+        assert f"markerRISK{page}" in sections["1A"]
+        assert f"markerMDA{page}" in sections["7"]
+
+
+def test_running_headers_do_not_leak_into_neighbouring_sections() -> None:
+    sections = split_sections(html_to_text(running_header_html()))
+    assert "markerRISK0" not in sections["1"]
+    assert "markerMDA0" not in sections["1A"]
+
+
+def test_describe_headings_merges_runs() -> None:
+    rows = describe_headings(html_to_text(running_header_html()))
+    items = [item for item, _line, _words in rows]
+    # table of contents (1, 1A, 7) followed by one run per real section
+    assert items == ["1", "1A", "7", "1", "1A", "7"]
+    assert rows[-1][2] > 100  # the last run holds all four pages of Item 7

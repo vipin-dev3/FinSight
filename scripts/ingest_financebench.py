@@ -37,10 +37,13 @@ def main() -> None:
     parser.add_argument("--company-map", default="eval/financebench_company_map.json")
     parser.add_argument("--collection", default="financebench")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--only", nargs="+", help="doc_names to process (default: all)")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     docs = tenk_docs_with_questions(read_jsonl(args.questions), read_jsonl(args.documents))
+    if args.only:
+        docs = [d for d in docs if d.doc_name in set(args.only)]
     companies = resolve_companies(docs, load_company_map(args.company_map))
     print(f"{len(docs)} 10-K documents, {sum(d.n_questions for d in docs)} questions.")
 
@@ -76,7 +79,8 @@ def main() -> None:
             print(f"ingested   {doc.doc_name}: {stats.model_dump()}")
         report.append(row)
 
-    out = bench_dir / ("resolve_report.json" if args.dry_run else "ingest_report.json")
+    name = "resolve_report.json" if args.dry_run else "ingest_report.json"
+    out = bench_dir / (f"partial_{name}" if args.only else name)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2), encoding="utf-8")
     missing = [r["doc_name"] for r in report if not r["found"]]
