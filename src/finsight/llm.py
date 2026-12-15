@@ -133,7 +133,7 @@ class LLMClient:
         retrying = Retrying(
             stop=stop_after_attempt(self._max_retries),
             wait=wait_exponential_jitter(
-                initial=self._wait_initial_s,
+                multiplier=self._wait_initial_s,
                 max=10.0,
                 jitter=min(1.0, self._wait_initial_s),
             ),
