@@ -20,11 +20,14 @@ def main() -> None:
     parser.add_argument("--year", type=int)
     parser.add_argument("--section")
     parser.add_argument("--k", type=int, default=5)
+    parser.add_argument("--collection", default="filings")
     args = parser.parse_args()
 
     settings = get_settings()
     index = VectorIndex(
-        settings.data_dir / "chroma", SentenceTransformerEmbedder(settings.embedding_model)
+        settings.data_dir / "chroma",
+        SentenceTransformerEmbedder(settings.embedding_model),
+        collection=args.collection,
     )
     hits = index.search(
         args.query, k=args.k, ticker=args.ticker, fiscal_year=args.year, section=args.section

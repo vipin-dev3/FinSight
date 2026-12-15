@@ -77,3 +77,42 @@ def test_does_not_retry_404(tmp_path: Path, sec: FakeSec) -> None:
     with pytest.raises(httpx.HTTPStatusError):
         client.download(bad)
     assert len(sec.requests) == 1
+
+
+def test_limit_larger_than_recent_reads_older_pages(tmp_path: Path, sec: FakeSec) -> None:
+    filings = make_client(tmp_path, sec).list_10k_filings("ACME", limit=6)
+    assert [f.fiscal_year for f in filings] == [2024, 2023, 2022, 2021, 2020, 2019]
+    assert len(sec.page_requests()) == 1
+
+
+def test_small_limit_does_not_fetch_older_pages(tmp_path: Path, sec: FakeSec) -> None:
+    make_client(tmp_path, sec).list_10k_filings("ACME", limit=2)
+    assert sec.page_requests() == []
+
+
+def test_fiscal_year_found_on_older_page(tmp_path: Path, sec: FakeSec) -> None:
+    filings = make_client(tmp_path, sec).list_10k_filings("ACME", fiscal_years={2019})
+    assert [f.accession for f in filings] == ["0001234567-20-000005"]
+    assert filings[0].fiscal_year == 2019
+
+
+def test_fiscal_year_in_recent_skips_pages(tmp_path: Path, sec: FakeSec) -> None:
+    filings = make_client(tmp_path, sec).list_10k_filings("ACME", fiscal_years={2023})
+    assert [f.fiscal_year for f in filings] == [2023]
+    assert sec.page_requests() == []
+
+
+def test_old_fiscal_year_skips_pages_that_start_much_later(tmp_path: Path, sec: FakeSec) -> None:
+    assert make_client(tmp_path, sec).list_10k_filings("ACME", fiscal_years={2010}) == []
+    assert sec.page_requests() == []  # the only page starts in 2019, far after FY2010
+
+
+def test_cik_override_skips_ticker_lookup(tmp_path: Path, sec: FakeSec) -> None:
+    filings = make_client(tmp_path, sec).list_10k_filings("GONE", fiscal_years={2023}, cik=1234567)
+    assert filings[0].ticker == "GONE"
+    assert not any("company_tickers" in str(r.url) for r in sec.requests)
+
+
+def test_future_fiscal_year_does_not_fetch_older_pages(tmp_path: Path, sec: FakeSec) -> None:
+    assert make_client(tmp_path, sec).list_10k_filings("ACME", fiscal_years={2030}) == []
+    assert sec.page_requests() == []  # the only page ends in 2021, before FY2030 exists

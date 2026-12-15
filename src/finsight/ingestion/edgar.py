@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -21,6 +21,7 @@ logger = logging.getLogger(__name__)
 
 TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
+SUBMISSIONS_PAGE_URL = "https://data.sec.gov/submissions/{name}"
 ARCHIVE_URL = "https://www.sec.gov/Archives/edgar/data/{cik}/{acc_nodash}/{doc}"
 
 _RETRYABLE_STATUS = frozenset({429, 500, 502, 503, 504})
@@ -155,18 +156,67 @@ class EdgarClient:
         except KeyError:
             raise EdgarError(f"Unknown ticker: {ticker!r}") from None
 
-    def list_10k_filings(self, ticker: str, limit: int = 3) -> list[Filing]:
-        """Return the ``limit`` most recent 10-K filings, newest first."""
-        cik = self.cik_for_ticker(ticker)
-        data = self._get(SUBMISSIONS_URL.format(cik=cik)).json()
-        recent = data["filings"]["recent"]
+    def list_10k_filings(
+        self,
+        ticker: str,
+        limit: int = 3,
+        *,
+        fiscal_years: Collection[int] | None = None,
+        cik: int | None = None,
+    ) -> list[Filing]:
+        """Return 10-K filings for a company, newest first.
+
+        The SEC lists the newest filings in ``filings.recent`` and older ones in extra pages
+        (``filings.files``). Big filers such as JPMorgan have thousands of non-10-K entries, so
+        older 10-Ks live on those pages. Pages are fetched only while still needed.
+
+        Args:
+            ticker: Ticker used to look up the CIK and to label the filings.
+            limit: How many of the newest 10-Ks to return (ignored if ``fiscal_years`` is set).
+            fiscal_years: If given, return only 10-Ks whose :attr:`Filing.fiscal_year` is in
+                this set (searching older pages as needed).
+            cik: Skip the ticker lookup and use this CIK (for delisted companies).
+        """
+        resolved_cik = cik if cik is not None else self.cik_for_ticker(ticker)
+        wanted = set(fiscal_years) if fiscal_years is not None else None
+
+        data = self._get(SUBMISSIONS_URL.format(cik=resolved_cik)).json()
+        found = self._tenk_rows(data["filings"]["recent"], ticker, resolved_cik)
+        pages = sorted(
+            data["filings"].get("files", []), key=lambda page: page["filingTo"], reverse=True
+        )
+        for page in pages:
+            if self._satisfied(found, limit, wanted):
+                break
+            if wanted and int(page["filingTo"][:4]) < min(wanted):
+                break  # page (and every older one) ends before the earliest wanted year
+            if wanted and int(page["filingFrom"][:4]) > max(wanted) + 2:
+                continue  # page starts long after the latest wanted year; look at older pages
+            table = self._get(SUBMISSIONS_PAGE_URL.format(name=page["name"])).json()
+            found.extend(self._tenk_rows(table, ticker, resolved_cik))
+
+        unique = {f.accession: f for f in found}
+        ordered = sorted(unique.values(), key=lambda f: f.filing_date, reverse=True)
+        if wanted is not None:
+            return [f for f in ordered if f.fiscal_year in wanted]
+        return ordered[:limit]
+
+    @staticmethod
+    def _satisfied(found: list[Filing], limit: int, wanted: set[int] | None) -> bool:
+        if wanted is None:
+            return len(found) >= limit
+        return wanted <= {f.fiscal_year for f in found}
+
+    @staticmethod
+    def _tenk_rows(table: dict[str, Any], ticker: str, cik: int) -> list[Filing]:
+        """Extract 10-K rows from one SEC submissions table (column-oriented arrays)."""
         filings: list[Filing] = []
         for form, accession, filed, period, document in zip(
-            recent["form"],
-            recent["accessionNumber"],
-            recent["filingDate"],
-            recent["reportDate"],
-            recent["primaryDocument"],
+            table["form"],
+            table["accessionNumber"],
+            table["filingDate"],
+            table["reportDate"],
+            table["primaryDocument"],
             strict=True,
         ):
             if form != "10-K":
@@ -182,8 +232,7 @@ class EdgarClient:
                     primary_document=document,
                 )
             )
-        filings.sort(key=lambda f: f.filing_date, reverse=True)
-        return filings[:limit]
+        return filings
 
     def download(self, filing: Filing) -> Path:
         """Download a filing's HTML (or return the cached copy) and return its path."""

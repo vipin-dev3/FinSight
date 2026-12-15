@@ -20,6 +20,14 @@ TICKERS = {
 
 SUBMISSIONS = {
     "filings": {
+        "files": [
+            {
+                "name": "CIK0001234567-submissions-001.json",
+                "filingFrom": "2019-01-01",
+                "filingTo": "2021-12-31",
+                "filingCount": 3,
+            }
+        ],
         "recent": {
             "form": ["10-Q", "10-K", "8-K", "10-K", "10-K", "10-K"],
             "accessionNumber": [
@@ -54,8 +62,18 @@ SUBMISSIONS = {
                 "acme-10k-2022.htm",
                 "acme-10k-2021.htm",
             ],
-        }
+        },
     }
+}
+
+
+#: An older page of submissions (top-level arrays, as on the real SEC site).
+SUBMISSIONS_PAGE = {
+    "form": ["10-K", "10-Q", "10-K"],
+    "accessionNumber": ["0001234567-21-000005", "0001234567-21-000003", "0001234567-20-000005"],
+    "filingDate": ["2021-02-20", "2021-05-01", "2020-02-20"],
+    "reportDate": ["2020-12-31", "2021-03-31", "2019-12-31"],
+    "primaryDocument": ["acme-10k-2020.htm", "q.htm", "acme-10k-2019.htm"],
 }
 
 
@@ -76,6 +94,8 @@ class FakeSec:
             return httpx.Response(200, json=TICKERS)
         if url == "https://data.sec.gov/submissions/CIK0001234567.json":
             return httpx.Response(200, json=SUBMISSIONS)
+        if url == "https://data.sec.gov/submissions/CIK0001234567-submissions-001.json":
+            return httpx.Response(200, json=SUBMISSIONS_PAGE)
         if url.startswith("https://www.sec.gov/Archives/edgar/data/1234567/"):
             return httpx.Response(200, text=self.archive_html)
         return httpx.Response(404)
@@ -85,6 +105,9 @@ class FakeSec:
 
     def archive_requests(self) -> list[str]:
         return [str(r.url) for r in self.requests if "/Archives/" in str(r.url)]
+
+    def page_requests(self) -> list[str]:
+        return [str(r.url) for r in self.requests if "-submissions-" in str(r.url)]
 
 
 class HashEmbedder:

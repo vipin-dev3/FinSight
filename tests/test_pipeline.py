@@ -6,7 +6,7 @@ from pathlib import Path
 
 from finsight.ingestion.edgar import EdgarClient
 from finsight.ingestion.indexer import VectorIndex
-from finsight.ingestion.pipeline import ingest_ticker
+from finsight.ingestion.pipeline import ingest_filings, ingest_ticker
 
 from .conftest import FakeSec, HashEmbedder
 from .test_parser import wrapper_html
@@ -63,3 +63,15 @@ def test_wrapper_filing_indexes_annual_report_body(
     hits = index.search("net interest income discussion", k=5, ticker="ACME", section="AR")
     assert hits
     assert all(h.metadata["section"] == "AR" for h in hits)
+
+
+def test_ingest_filings_for_specific_fiscal_year(
+    tmp_path: Path, sec: FakeSec, embedder: HashEmbedder
+) -> None:
+    client, index = build(tmp_path, sec, embedder)
+    filings = client.list_10k_filings("ACME", fiscal_years={2019})
+    stats = ingest_filings(filings, ticker="ACME", client=client, index=index)
+    assert stats.filings_processed == 1
+    hits = index.search("supply chain", k=10)
+    assert hits
+    assert all(h.metadata["fiscal_year"] == 2019 for h in hits)
