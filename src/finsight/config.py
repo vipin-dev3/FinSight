@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -13,6 +14,7 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
+    # --- LLM providers (Milestone 0) ---
     groq_api_key: SecretStr | None = None
     gemini_api_key: SecretStr | None = None
 
@@ -23,6 +25,12 @@ class Settings(BaseSettings):
 
     llm_timeout_s: float = Field(default=30.0, gt=0)
     llm_max_retries: int = Field(default=3, ge=1, le=8)
+
+    # --- Ingestion (Milestone 1) ---
+    #: SEC requires a descriptive User-Agent such as "Jane Doe jane@example.com".
+    sec_user_agent: str = ""
+    data_dir: Path = Path("data")
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
 
 
 @lru_cache
