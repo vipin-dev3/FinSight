@@ -9,7 +9,7 @@ from pydantic import BaseModel
 from finsight.ingestion.chunker import build_chunks
 from finsight.ingestion.edgar import EdgarClient
 from finsight.ingestion.indexer import VectorIndex
-from finsight.ingestion.parser import DEFAULT_SECTIONS, html_to_text, split_sections
+from finsight.ingestion.parser import DEFAULT_SECTIONS, html_to_text, select_sections
 
 logger = logging.getLogger(__name__)
 
@@ -21,6 +21,7 @@ class IngestStats(BaseModel):
     filings_processed: int = 0
     chunks_indexed: int = 0
     filings_without_sections: int = 0
+    wrapper_filings: int = 0
 
 
 def ingest_ticker(
@@ -43,7 +44,10 @@ def ingest_ticker(
         path = client.download(filing)
         html = path.read_text(encoding="utf-8", errors="replace")
         text = html_to_text(html)
-        sections = split_sections(text, keep=keep)
+        sections, used_wrapper = select_sections(text, keep)
+        if used_wrapper:
+            stats.wrapper_filings += 1
+            logger.info("%s has a wrapper layout; indexing body as AR.", filing.accession)
         if not sections:
             logger.warning("No items detected in %s; indexing full text.", filing.accession)
             sections = {"FULL": text}

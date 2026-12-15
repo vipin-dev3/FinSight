@@ -65,6 +65,7 @@ class FakeSec:
     def __init__(self) -> None:
         self.requests: list[httpx.Request] = []
         self.fail_first = 0  # make the first N requests return 503
+        self.archive_html = SAMPLE_HTML  # what /Archives/ URLs return
 
     def handler(self, request: httpx.Request) -> httpx.Response:
         self.requests.append(request)
@@ -76,7 +77,7 @@ class FakeSec:
         if url == "https://data.sec.gov/submissions/CIK0001234567.json":
             return httpx.Response(200, json=SUBMISSIONS)
         if url.startswith("https://www.sec.gov/Archives/edgar/data/1234567/"):
-            return httpx.Response(200, text=SAMPLE_HTML)
+            return httpx.Response(200, text=self.archive_html)
         return httpx.Response(404)
 
     def client(self) -> httpx.Client:

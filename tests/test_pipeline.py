@@ -9,6 +9,7 @@ from finsight.ingestion.indexer import VectorIndex
 from finsight.ingestion.pipeline import ingest_ticker
 
 from .conftest import FakeSec, HashEmbedder
+from .test_parser import wrapper_html
 
 
 def build(tmp_path: Path, sec: FakeSec, embedder: HashEmbedder) -> tuple[EdgarClient, VectorIndex]:
@@ -49,3 +50,16 @@ def test_ingest_is_idempotent_and_uses_cache(
     ingest_ticker("ACME", years=2, client=client, index=index)
     assert index.count() == 8
     assert len(sec.archive_requests()) == 2  # second run reads filings from disk
+
+
+def test_wrapper_filing_indexes_annual_report_body(
+    tmp_path: Path, sec: FakeSec, embedder: HashEmbedder
+) -> None:
+    sec.archive_html = wrapper_html()
+    client, index = build(tmp_path, sec, embedder)
+    stats = ingest_ticker("ACME", years=1, client=client, index=index)
+
+    assert stats.wrapper_filings == 1
+    hits = index.search("net interest income discussion", k=5, ticker="ACME", section="AR")
+    assert hits
+    assert all(h.metadata["section"] == "AR" for h in hits)

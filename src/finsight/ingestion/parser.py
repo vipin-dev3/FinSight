@@ -23,7 +23,12 @@ ITEM_TITLES: dict[str, str] = {
     "8": "Financial Statements and Supplementary Data",
     "9": "Changes in and Disagreements with Accountants",
     "9A": "Controls and Procedures",
+    "AR": "Annual report content (MD&A and financial statements)",
 }
+
+#: Pseudo-section for "wrapper" 10-Ks (many banks) whose Items 7 and 8 only point to pages
+#: that appear after Item 15.
+ANNUAL_REPORT = "AR"
 
 #: Items indexed by default: the ones analysts actually ask about.
 DEFAULT_SECTIONS: frozenset[str] = frozenset({"1", "1A", "7", "7A", "8"})
@@ -101,3 +106,36 @@ def split_sections(text: str, keep: frozenset[str] | None = None) -> dict[str, s
     if keep is not None:
         best = {k: v for k, v in best.items() if k in keep}
     return best
+
+
+def select_sections(
+    text: str,
+    keep: frozenset[str] = DEFAULT_SECTIONS,
+    *,
+    min_item_words: int = 250,
+    min_tail_words: int = 1000,
+) -> tuple[dict[str, str], bool]:
+    """Pick the sections to index, handling "wrapper" filings.
+
+    Some filers (JPMorgan and other banks) use Items 7 and 8 only as cross-references such as
+    "appears on pages 46-160"; the real MD&A and financial statements come after Item 15 with
+    no Item heading. If Item 7 or Item 8 is a tiny stub and some non-indexed item holds a large
+    body (the longest span, which runs to the end of the document), that body is added as the
+    pseudo-section ``AR``.
+
+    Returns:
+        ``(sections, used_wrapper_fallback)``.
+    """
+    all_sections = split_sections(text)
+    selected = {k: v for k, v in all_sections.items() if k in keep}
+    stubs = [k for k in ("7", "8") if k in selected and len(selected[k].split()) < min_item_words]
+    if not stubs:
+        return selected, False
+    others = {k: v for k, v in all_sections.items() if k not in keep}
+    if not others:
+        return selected, False
+    tail = others[max(others, key=lambda k: len(others[k].split()))]
+    if len(tail.split()) < min_tail_words:
+        return selected, False
+    selected[ANNUAL_REPORT] = tail
+    return selected, True
