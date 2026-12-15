@@ -36,7 +36,7 @@ DEFAULT_SECTIONS: frozenset[str] = frozenset({"1", "1A", "7", "7A", "8"})
 # A heading is a line that starts with "Item <number><letter?>" and is short overall.
 # The length cap avoids treating cross-references inside sentences as headings.
 _ITEM_RE = re.compile(
-    r"(?im)^[ \t]*item[ \t]*(\d{1,2}[abc]?)[ \t]*[.:\-\u2013\u2014]?[ \t]*(.{0,120})$"
+    r"(?im)^[ \t]*item[ \t]*(\d{1,2}[abc]?)[ \t]*[.:\-\u2013\u2014]?[ \t]*(.{0,300})$"
 )
 _BLOCK_TAGS = ["p", "div", "br", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6"]
 
@@ -85,15 +85,37 @@ def _tidy_row(row: str) -> str:
     return re.sub(r" \| %", "%", row)
 
 
+def _is_cross_reference(text: str, match: re.Match[str]) -> bool:
+    """True if an "Item N" line is really part of a sentence, not a section heading.
+
+    Two patterns seen in real filings:
+    * the rest of the line continues in lower case ("Item 8 of this report", "Item 1, 1A");
+    * the line is just "Item 8" because a hyperlink sits in its own block, and the sentence
+      goes on in the next line ("Item 8" / "of this" / "report.").
+    Real headings continue with a capitalised title (or nothing, with the title on the next line).
+    """
+    rest = match.group(2).strip()
+    if rest and (rest[0].islower() or rest[0] in ",;)"):
+        return True
+    if not rest:
+        following = text[match.end() : match.end() + 300].split("\n")
+        next_line = next((line.strip() for line in following if line.strip()), "")
+        return next_line[:1].islower()
+    return False
+
+
 def _heading_runs(text: str) -> list[tuple[str, int]]:
     """Return ``(item_id, start_offset)`` for each run of headings of the same item.
 
     Some filings (Microsoft's, for example) repeat a bare "Item 7" line at the top of every
     page. Consecutive headings of the same item are therefore merged into one run that
     starts at the first of them; otherwise each page would count as its own tiny section.
+    Cross-reference lines (see :func:`_is_cross_reference`) are ignored.
     """
     runs: list[tuple[str, int]] = []
     for match in _ITEM_RE.finditer(text):
+        if _is_cross_reference(text, match):
+            continue
         item = match.group(1).upper()
         if runs and runs[-1][0] == item:
             continue

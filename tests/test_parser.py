@@ -140,3 +140,44 @@ def test_describe_headings_merges_runs() -> None:
     # table of contents (1, 1A, 7) followed by one run per real section
     assert items == ["1", "1A", "7", "1", "1A", "7"]
     assert rows[-1][2] > 100  # the last run holds all four pages of Item 7
+
+
+def test_cross_reference_lines_are_not_headings() -> None:
+    """General Mills style: 'Item 8' and 'of this report' end up on separate lines."""
+    filler = " ".join(["biscuits cereal yogurt snacks"] * 8)
+    html = (
+        "<div>Item 1. Business</div>"
+        f"<p>{filler} FIRSTPART</p>"
+        "<div>Financial Statements in</div><div>Item 8</div><div>of this</div><div>report.</div>"
+        f"<p>{filler} SECONDPART</p>"
+        "<div>Item 1 of this report). Divestiture loss totaled $54 million in fiscal 2021.</div>"
+        "<div>Item 1B, 2, 3, 4</div>"
+        f"<p>{filler} THIRDPART</p>"
+        "<div>Item 1A. Risk Factors</div>"
+        f"<p>{filler} RISKS</p>"
+    )
+    sections = split_sections(html_to_text(html))
+    assert set(sections) == {"1", "1A"}
+    for marker in ("FIRSTPART", "SECONDPART", "THIRDPART"):
+        assert marker in sections["1"]
+    assert "RISKS" not in sections["1"]
+
+
+def test_long_heading_titles_are_accepted() -> None:
+    """Costco style: a long title after 'Item 7' (more than 120 characters)."""
+    filler = " ".join(["membership warehouse sales"] * 12)
+    title = (
+        "Item 7\u2014Management's Discussion and Analysis of Financial Conditions and Results of "
+        "Operations (amounts in millions, except per share, share, membership fee, and "
+        "warehouse count data)"
+    )
+    html = (
+        f"<div>Item 6\u2014Reserved</div><p>{filler} SELECTED</p>"
+        f"<div>{title}</div><p>{filler} MDATEXT</p>"
+        f"<div>Item 7A\u2014Quantitative and Qualitative Disclosures About Market Risk</div>"
+        f"<p>{filler} MARKETRISK</p>"
+    )
+    sections = split_sections(html_to_text(html))
+    assert "MDATEXT" in sections["7"]
+    assert "MDATEXT" not in sections["6"]
+    assert "MARKETRISK" in sections["7A"]
