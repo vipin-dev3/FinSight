@@ -1,0 +1,106 @@
+"""Evaluate dense, BM25 and hybrid retrieval on the FinanceBench 10-K questions.
+
+Usage:
+    python scripts/run_retrieval_eval.py                 # filing setting (question's filing known)
+    python scripts/run_retrieval_eval.py --setting open  # search all filings
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from finsight.benchmark.financebench import (
+    build_doc_refs,
+    load_company_map,
+    load_exclusions,
+    load_questions,
+    read_jsonl,
+    resolve_companies,
+    tenk_docs_with_questions,
+)
+from finsight.config import get_settings
+from finsight.eval.retrieval_eval import EvalQuestion, evaluate
+from finsight.ingestion.indexer import SentenceTransformerEmbedder, VectorIndex
+from finsight.retrieval.retrievers import Bm25Retriever, HybridRetriever
+from finsight.retrieval.types import Retriever
+
+
+def main() -> None:
+    """Score each retriever and save the results as JSON plus a printed table."""
+    settings = get_settings()
+    bench = settings.data_dir / "financebench"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--questions", default=str(bench / "financebench_open_source.jsonl"))
+    documents = bench / "financebench_document_information.jsonl"
+    parser.add_argument("--documents", default=str(documents))
+    parser.add_argument("--company-map", default="eval/financebench_company_map.json")
+    parser.add_argument("--exclusions", default="eval/financebench_exclusions.json")
+    parser.add_argument("--coverage", default="eval/coverage_report.json")
+    parser.add_argument("--include-uncovered", action="store_true")
+    parser.add_argument("--collection", default="financebench")
+    parser.add_argument("--setting", choices=["filing", "open"], default="filing")
+    parser.add_argument("--retrievers", nargs="+", default=["dense", "bm25", "hybrid"])
+    parser.add_argument("--out", default=None)
+    args = parser.parse_args()
+
+    docs = tenk_docs_with_questions(read_jsonl(args.questions), read_jsonl(args.documents))
+    refs = build_doc_refs(docs, resolve_companies(docs, load_company_map(args.company_map)))
+    excluded = set(load_exclusions(args.exclusions))
+    covered = {
+        row["id"]
+        for row in json.loads(Path(args.coverage).read_text(encoding="utf-8"))
+        if row["status"] == "covered"
+    }
+
+    questions = [
+        EvalQuestion(
+            id=q.id,
+            question=q.question,
+            ticker=refs[q.doc_name].ticker,
+            fiscal_year=refs[q.doc_name].fiscal_year,
+            evidence=tuple(e.text for e in q.evidence if e.text),
+        )
+        for q in load_questions(args.questions)
+        if q.doc_name in refs
+        and q.doc_name not in excluded
+        and any(e.text for e in q.evidence)
+        and (args.include_uncovered or q.id in covered)
+    ]
+    print(f"{len(questions)} questions, setting={args.setting}")
+
+    dense = VectorIndex(
+        settings.data_dir / "chroma",
+        SentenceTransformerEmbedder(settings.embedding_model),
+        collection=args.collection,
+    )
+    sparse = Bm25Retriever(dense.get_chunks())
+    available: dict[str, Retriever] = {
+        "dense": dense,
+        "bm25": sparse,
+        "hybrid": HybridRetriever(dense, sparse),
+    }
+
+    results = {}
+    for name in args.retrievers:
+        results[name] = evaluate(
+            questions, available[name], filter_to_filing=args.setting == "filing"
+        )
+
+    print(f"\n{'retriever':10} " + " ".join(f"R@{k:<3}" for k in (1, 3, 5, 10, 20)) + "   MRR")
+    for name, res in results.items():
+        recalls = " ".join(f"{res.recall[k]:.2f} " for k in (1, 3, 5, 10, 20))
+        low, high = res.recall_ci[5]
+        print(f"{name:10} {recalls}  {res.mrr:.3f}   (R@5 95% CI {low:.2f}-{high:.2f}, n={res.n})")
+
+    out = Path(args.out or f"eval/results/retrieval_{args.setting}.json")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(
+        json.dumps({n: r.to_dict() for n, r in results.items()}, indent=1), encoding="utf-8"
+    )
+    print(f"saved {out}")
+
+
+if __name__ == "__main__":
+    main()

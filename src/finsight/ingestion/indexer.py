@@ -8,9 +8,9 @@ from typing import Any, Protocol
 
 import chromadb
 from chromadb.config import Settings as ChromaSettings
-from pydantic import BaseModel
 
 from finsight.ingestion.chunker import Chunk
+from finsight.retrieval.types import SearchHit
 
 
 class Embedder(Protocol):
@@ -54,15 +54,6 @@ class SentenceTransformerEmbedder:
         return self.embed_documents([self.QUERY_PREFIX + text])[0]
 
 
-class SearchHit(BaseModel):
-    """One retrieval result."""
-
-    id: str
-    text: str
-    score: float  # cosine similarity: 1.0 is identical
-    metadata: dict[str, Any]
-
-
 class VectorIndex:
     """Persistent vector index of filing chunks."""
 
@@ -94,6 +85,36 @@ class VectorIndex:
                 metadatas=[c.metadata() for c in batch],
             )
         return len(chunks)
+
+    def get_chunks(
+        self,
+        *,
+        ticker: str | None = None,
+        fiscal_year: int | None = None,
+        section: str | None = None,
+        batch_size: int = 2000,
+    ) -> list[SearchHit]:
+        """Return every stored chunk matching the filters (score is 0.0), in batches."""
+        where = _build_where(ticker=ticker, fiscal_year=fiscal_year, section=section)
+        chunks: list[SearchHit] = []
+        offset = 0
+        while True:
+            page = self._collection.get(
+                where=where,
+                include=["documents", "metadatas"],
+                limit=batch_size,
+                offset=offset,
+            )
+            ids = page.get("ids") or []
+            documents = page.get("documents") or []
+            metadatas = page.get("metadatas") or []
+            chunks.extend(
+                SearchHit(id=i, text=d, score=0.0, metadata=dict(m or {}))
+                for i, d, m in zip(ids, documents, metadatas, strict=True)
+            )
+            if len(ids) < batch_size:
+                return chunks
+            offset += batch_size
 
     def delete_filing(self, accession: str) -> None:
         """Remove every chunk of one filing (used before re-ingesting it)."""

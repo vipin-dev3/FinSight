@@ -35,6 +35,33 @@ class CompanyRef(BaseModel):
     cik: int | None = None  # set for delisted companies that are missing from the ticker table
 
 
+class Evidence(BaseModel):
+    """One gold evidence passage of a question."""
+
+    doc_name: str
+    text: str
+    page: int | None = None
+
+
+class BenchQuestion(BaseModel):
+    """A FinanceBench question with its gold evidence."""
+
+    id: str
+    company: str
+    doc_name: str
+    question: str
+    answer: str
+    question_type: str
+    evidence: list[Evidence]
+
+
+class DocRef(BaseModel):
+    """Which filing in the index a benchmark document corresponds to."""
+
+    ticker: str
+    fiscal_year: int
+
+
 class MissingCompanyError(KeyError):
     """Raised when companies in the benchmark are absent from the company map."""
 
@@ -87,3 +114,47 @@ def resolve_companies(
     if missing:
         raise MissingCompanyError(f"Add these companies to the company map: {missing}")
     return {name: company_map[name] for name in needed}
+
+
+def load_questions(path: Path | str) -> list[BenchQuestion]:
+    """Load the open-source question file into typed objects."""
+    questions: list[BenchQuestion] = []
+    for row in read_jsonl(path):
+        evidence = [
+            Evidence(
+                doc_name=str(item.get("doc_name") or row[Q_DOC]),
+                text=str(item.get("evidence_text") or ""),
+                page=item.get("evidence_page_num"),
+            )
+            for item in (row.get("evidence") or [])
+        ]
+        questions.append(
+            BenchQuestion(
+                id=str(row["financebench_id"]),
+                company=str(row.get("company", "")),
+                doc_name=str(row[Q_DOC]),
+                question=str(row["question"]),
+                answer=str(row.get("answer", "")),
+                question_type=str(row.get("question_type", "")),
+                evidence=evidence,
+            )
+        )
+    return questions
+
+
+def build_doc_refs(
+    docs: Iterable[BenchDoc], company_map: dict[str, CompanyRef]
+) -> dict[str, DocRef]:
+    """``{doc_name: DocRef}``: the ticker and fiscal year under which each document is indexed."""
+    return {
+        d.doc_name: DocRef(ticker=company_map[d.company].ticker, fiscal_year=d.fiscal_year)
+        for d in docs
+    }
+
+
+def load_exclusions(path: Path | str) -> dict[str, str]:
+    """Load ``{doc_name: reason}`` for documents left out of the evaluation (no file = none)."""
+    target = Path(path)
+    if not target.exists():
+        return {}
+    return {str(k): str(v) for k, v in json.loads(target.read_text(encoding="utf-8")).items()}

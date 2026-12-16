@@ -10,7 +10,10 @@ import pytest
 from finsight.benchmark.financebench import (
     CompanyRef,
     MissingCompanyError,
+    build_doc_refs,
     load_company_map,
+    load_exclusions,
+    load_questions,
     normalize_doc_type,
     read_jsonl,
     resolve_companies,
@@ -65,3 +68,40 @@ def test_read_jsonl_skips_blank_lines(tmp_path: Path) -> None:
     path = tmp_path / "x.jsonl"
     path.write_text('{"a": 1}\n\n{"a": 2}\n', encoding="utf-8")
     assert read_jsonl(path) == [{"a": 1}, {"a": 2}]
+
+
+def test_load_questions_parses_evidence(tmp_path: Path) -> None:
+    rows = [
+        {
+            "financebench_id": "fb_1",
+            "company": "Acme",
+            "doc_name": "ACME_2019_10K",
+            "question": "What was revenue?",
+            "answer": "$5",
+            "question_type": "metrics-generated",
+            "evidence": [
+                {
+                    "doc_name": "ACME_2019_10K",
+                    "evidence_text": "Revenue was 5",
+                    "evidence_page_num": 3,
+                }
+            ],
+        },
+        {"financebench_id": "fb_2", "doc_name": "ACME_2019_10K", "question": "q", "evidence": None},
+    ]
+    path = tmp_path / "q.jsonl"
+    path.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+    questions = load_questions(path)
+    assert questions[0].evidence[0].text == "Revenue was 5" and questions[0].evidence[0].page == 3
+    assert questions[1].evidence == [] and questions[1].company == ""
+
+
+def test_build_doc_refs_and_exclusions(tmp_path: Path) -> None:
+    docs = tenk_docs_with_questions(QUESTIONS, DOCUMENTS)
+    refs = build_doc_refs(
+        docs, {"Acme": CompanyRef(ticker="ACME"), "Beta": CompanyRef(ticker="BETA")}
+    )
+    assert refs["ACME_2019_10K"].ticker == "ACME" and refs["ACME_2019_10K"].fiscal_year == 2019
+    assert load_exclusions(tmp_path / "missing.json") == {}
+    (tmp_path / "x.json").write_text('{"BETA_2018_10K": "reason"}', encoding="utf-8")
+    assert load_exclusions(tmp_path / "x.json") == {"BETA_2018_10K": "reason"}

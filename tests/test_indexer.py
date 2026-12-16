@@ -92,3 +92,15 @@ def test_delete_filing_removes_only_that_filings_chunks(
     index.delete_filing("A")
     assert index.count() == 1
     assert [h.id for h in index.search("text", k=5)] == ["b1"]
+
+
+def test_get_chunks_filters_and_pages_through_results(
+    tmp_path: Path, embedder: HashEmbedder
+) -> None:
+    index = make_index(tmp_path, embedder)
+    everything = index.get_chunks(batch_size=2)  # forces more than one page
+    assert sorted(c.id for c in everything) == ["other", "rev", "risk"]
+    only_acme = index.get_chunks(ticker="ACME", batch_size=2)
+    assert sorted(c.id for c in only_acme) == ["rev", "risk"]
+    assert index.get_chunks(ticker="ACME", fiscal_year=1999) == []
+    assert everything[0].metadata["ticker"] in {"ACME", "OTHR"}
