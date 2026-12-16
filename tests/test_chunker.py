@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from finsight.ingestion.chunker import build_chunks, chunk_text
+from finsight.ingestion.chunker import build_chunks, build_section_chunks, chunk_text
 from finsight.ingestion.edgar import Filing
 
 FILING = Filing(
@@ -69,3 +69,28 @@ def test_build_chunks_metadata_and_ids() -> None:
 
 def test_build_chunks_drops_tiny_chunks() -> None:
     assert build_chunks(FILING, {"1": "Item 1. Business"}) == []
+
+
+def test_build_section_chunks_matches_build_chunks() -> None:
+    body = "Item 1A. Risk Factors\n" + " ".join(["supply"] * 30)
+    from_filing = build_chunks(FILING, {"1A": body})
+    from_metadata = build_section_chunks(
+        {"1A": body},
+        ticker=FILING.ticker,
+        fiscal_year=FILING.fiscal_year,
+        accession=FILING.accession,
+        source_url=FILING.url,
+    )
+    assert from_filing == from_metadata
+
+
+def test_cover_chunks_get_a_readable_title() -> None:
+    chunks = build_section_chunks(
+        {"COVER": " ".join(["registrant"] * 30)},
+        ticker="ACME",
+        fiscal_year=2023,
+        accession="acc",
+        source_url="https://example.com",
+    )
+    assert chunks[0].section == "COVER" and chunks[0].section_title == "Cover page"
+    assert chunks[0].id == "acc:COVER:0"

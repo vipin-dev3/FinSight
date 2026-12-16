@@ -9,11 +9,12 @@ from __future__ import annotations
 
 import argparse
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
 from finsight.benchmark.financebench import (
+    BenchQuestion,
     build_doc_refs,
     load_company_map,
     load_exclusions,
@@ -52,52 +53,55 @@ def main() -> None:
         collection=args.collection,
     )
 
-    cache: dict[str, list[tuple[str, Fingerprint]]] = {}
-    rows: list[dict[str, Any]] = []
+    by_doc: dict[str, list[BenchQuestion]] = defaultdict(list)
     for q in load_questions(args.questions):
-        ref = refs.get(q.doc_name)
-        if ref is None:
-            continue  # not a 10-K document
-        if q.doc_name not in cache:
-            chunks = index.get_chunks(ticker=ref.ticker, fiscal_year=ref.fiscal_year)
-            cache[q.doc_name] = [
-                (str(c.metadata.get("section")), Fingerprint.from_text(c.text)) for c in chunks
-            ]
-        chunk_fps = cache[q.doc_name]
-        items: list[dict[str, Any]] = []
-        for ev in q.evidence:
-            fp = Fingerprint.from_text(ev.text)
-            best_fraction, best_section = 0.0, ""
-            for section, chunk_fp in chunk_fps:
-                value = overlap(fp, chunk_fp).fraction
-                if value > best_fraction:
-                    best_fraction, best_section = value, section
-            items.append(
+        if q.doc_name in refs:  # skip questions about 10-Q, 8-K and earnings documents
+            by_doc[q.doc_name].append(q)
+
+    rows: list[dict[str, Any]] = []
+    for doc_name, questions in by_doc.items():
+        ref = refs[doc_name]
+        chunks = index.get_chunks(ticker=ref.ticker, fiscal_year=ref.fiscal_year)
+        # One filing at a time: character fingerprints of all filings would not fit in memory.
+        chunk_fps = [
+            (str(c.metadata.get("section")), Fingerprint.from_text(c.text)) for c in chunks
+        ]
+        for q in questions:
+            items: list[dict[str, Any]] = []
+            for ev in q.evidence:
+                fp = Fingerprint.from_text(ev.text)
+                best_fraction, best_section = 0.0, ""
+                for section, chunk_fp in chunk_fps:
+                    value = overlap(fp, chunk_fp)
+                    score = max(value.fraction, value.char_fraction)
+                    if score > best_fraction:
+                        best_fraction, best_section = score, section
+                items.append(
+                    {
+                        "coverage": round(coverage(fp, (c for _, c in chunk_fps)), 3),
+                        "best_chunk_fraction": round(best_fraction, 3),
+                        "best_chunk_section": best_section,
+                        "preview": ev.text[:160].replace("\n", " "),
+                    }
+                )
+            best = max((i["coverage"] for i in items), default=0.0)
+            if best >= args.covered:
+                status = "covered"
+            elif best >= args.partial:
+                status = "partial"
+            else:
+                status = "missing"
+            rows.append(
                 {
-                    "coverage": round(coverage(fp, (c for _, c in chunk_fps)), 3),
-                    "best_chunk_fraction": round(best_fraction, 3),
-                    "best_chunk_section": best_section,
-                    "preview": ev.text[:160].replace("\n", " "),
+                    "id": q.id,
+                    "doc_name": q.doc_name,
+                    "n_chunks": len(chunk_fps),
+                    "status": status,
+                    "coverage": best,
+                    "excluded": q.doc_name in exclusions,
+                    "items": items,
                 }
             )
-        best = max((i["coverage"] for i in items), default=0.0)
-        if best >= args.covered:
-            status = "covered"
-        elif best >= args.partial:
-            status = "partial"
-        else:
-            status = "missing"
-        rows.append(
-            {
-                "id": q.id,
-                "doc_name": q.doc_name,
-                "n_chunks": len(chunk_fps),
-                "status": status,
-                "coverage": best,
-                "excluded": q.doc_name in exclusions,
-                "items": items,
-            }
-        )
 
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(rows, indent=1), encoding="utf-8")

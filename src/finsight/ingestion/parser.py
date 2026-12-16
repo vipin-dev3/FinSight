@@ -24,6 +24,7 @@ ITEM_TITLES: dict[str, str] = {
     "9": "Changes in and Disagreements with Accountants",
     "9A": "Controls and Procedures",
     "AR": "Annual report content (MD&A and financial statements)",
+    "COVER": "Cover page",
 }
 
 #: Pseudo-section for "wrapper" 10-Ks (many banks) whose Items 7 and 8 only point to pages
@@ -31,12 +32,13 @@ ITEM_TITLES: dict[str, str] = {
 ANNUAL_REPORT = "AR"
 
 #: Items indexed by default: the ones analysts actually ask about.
-DEFAULT_SECTIONS: frozenset[str] = frozenset({"1", "1A", "7", "7A", "8"})
+DEFAULT_SECTIONS: frozenset[str] = frozenset({"COVER", "1", "1A", "2", "3", "5", "7", "7A", "8"})
+COVER = "COVER"
 
 # A heading is a line that starts with "Item <number><letter?>" and is short overall.
 # The length cap avoids treating cross-references inside sentences as headings.
 _ITEM_RE = re.compile(
-    r"(?im)^[ \t]*item[ \t]*(\d{1,2}[abc]?)[ \t]*[.:\-\u2013\u2014]?[ \t]*(.{0,300})$"
+    r"(?im)^[ \t]*item[ \t]*(\d{1,2}[abc]?)(?!\d)[ \t]*[.:\-\u2013\u2014]?[ \t]*(.{0,300})$"
 )
 _BLOCK_TAGS = ["p", "div", "br", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6"]
 
@@ -146,6 +148,18 @@ def split_sections(text: str, keep: frozenset[str] | None = None) -> dict[str, s
     return best
 
 
+def cover_page(text: str, min_words: int = 30) -> str:
+    """The text before the first "Item" heading: company name, address, tickers, share counts.
+
+    Returns an empty string if it is shorter than ``min_words`` (a stray table-of-contents line).
+    """
+    runs = _heading_runs(text)
+    if not runs:
+        return ""
+    cover = text[: runs[0][1]].strip()
+    return cover if len(cover.split()) >= min_words else ""
+
+
 def describe_headings(text: str) -> list[tuple[str, int, int]]:
     """Debug helper: ``(item_id, line_number, words_in_span)`` for every heading run."""
     runs = _heading_runs(text)
@@ -176,6 +190,10 @@ def select_sections(
     """
     all_sections = split_sections(text)
     selected = {k: v for k, v in all_sections.items() if k in keep}
+    if COVER in keep:
+        cover = cover_page(text)
+        if cover:
+            selected[COVER] = cover
     stubs = [k for k in ("7", "8") if k in selected and len(selected[k].split()) < min_item_words]
     if not stubs:
         return selected, False

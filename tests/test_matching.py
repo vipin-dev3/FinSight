@@ -69,3 +69,37 @@ def test_coverage_uses_the_union_of_chunks() -> None:
     assert coverage(evidence, [first]) < 1.0
     assert coverage(evidence, [first, second]) == 1.0
     assert coverage(evidence, []) == 0.0
+
+
+GLUED_EVIDENCE = (
+    "ConsolidatedBalanceSheets AtDecember31, Inmillions,exceptpershareamounts 2018 2017 "
+    "Assets: Cashandcashequivalents $ 4,059 $ 1,696 Investments 2,522 3,002"
+)
+SPACED_CHUNK = (
+    "Consolidated Balance Sheets At December 31, In millions, except per share amounts 2018 2017 "
+    "Assets: Cash and cash equivalents | $4,059 | $1,696 Investments | 2,522 | 3,002 "
+    "Trade receivables | 19,617 | 17,631"
+)
+
+
+def test_glued_pdf_words_still_match_spaced_html_words() -> None:
+    evidence = Fingerprint.from_text(GLUED_EVIDENCE)
+    chunk = Fingerprint.from_text(SPACED_CHUNK)
+    value = overlap(evidence, chunk)
+    assert value.fraction < 0.5  # word 3-grams fail on glued words ...
+    assert value.char_fraction > 0.9  # ... character windows do not
+    assert is_hit(value)
+    assert coverage(evidence, [chunk]) > 0.9
+
+
+def test_character_matching_does_not_make_unrelated_text_match() -> None:
+    value = overlap(Fingerprint.from_text(GLUED_EVIDENCE), Fingerprint.from_text(UNRELATED))
+    assert value.char_fraction < 0.05
+    assert not is_hit(value)
+
+
+def test_squash() -> None:
+    from finsight.textutil import squash
+
+    assert squash("Cash and cash equivalents | $4,059") == "cashandcashequivalents4059"
+    assert squash("Cashandcashequivalents $ 4,059") == "cashandcashequivalents4059"

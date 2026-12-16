@@ -96,6 +96,30 @@ def build_chunks(
     overwrites its chunks instead of duplicating them. Chunks shorter than ``min_words``
     (stray headings, page numbers) are dropped.
     """
+    return build_section_chunks(
+        sections,
+        ticker=filing.ticker,
+        fiscal_year=filing.fiscal_year,
+        accession=filing.accession,
+        source_url=filing.url,
+        max_words=max_words,
+        overlap_words=overlap_words,
+        min_words=min_words,
+    )
+
+
+def build_section_chunks(
+    sections: dict[str, str],
+    *,
+    ticker: str,
+    fiscal_year: int,
+    accession: str,
+    source_url: str,
+    max_words: int = 220,
+    overlap_words: int = 40,
+    min_words: int = 10,
+) -> list[Chunk]:
+    """Like :func:`build_chunks`, from plain metadata (used when only chunks are stored)."""
     chunks: list[Chunk] = []
     for item, body in sections.items():
         pieces = [
@@ -107,14 +131,14 @@ def build_chunks(
         for index, piece in enumerate(pieces):
             chunks.append(
                 Chunk(
-                    id=f"{filing.accession}:{item}:{index}",
+                    id=f"{accession}:{item}:{index}",
                     text=piece,
-                    ticker=filing.ticker,
-                    fiscal_year=filing.fiscal_year,
+                    ticker=ticker,
+                    fiscal_year=fiscal_year,
                     section=item,
                     section_title=title,
-                    accession=filing.accession,
-                    source_url=filing.url,
+                    accession=accession,
+                    source_url=source_url,
                     chunk_index=index,
                 )
             )

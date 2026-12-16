@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from finsight.ingestion.parser import (
+    DEFAULT_SECTIONS,
     describe_headings,
     html_to_text,
     select_sections,
@@ -181,3 +182,48 @@ def test_long_heading_titles_are_accepted() -> None:
     assert "MDATEXT" in sections["7"]
     assert "MDATEXT" not in sections["6"]
     assert "MARKETRISK" in sections["7A"]
+
+
+def cover_html() -> str:
+    cover = " ".join(["Acme Corporation annual report cover page registrant telephone"] * 6)
+    return (
+        "<html><body>"
+        f"<p>{cover} COVERMARK</p>"
+        "<div>Indicate by check mark pursuant to</div>"
+        "<div>Item 405 of Regulation S-K is not contained herein.</div>"
+        "<div>Table of Contents</div><div>Item 1. Business</div><div>Item 1A. Risk Factors</div>"
+        "<div>Item 1. Business</div><p>" + " ".join(["widgets"] * 40) + "</p>"
+        "<div>Item 1A. Risk Factors</div><p>" + " ".join(["risks"] * 40) + "</p>"
+        "</body></html>"
+    )
+
+
+def test_cover_page_is_its_own_section() -> None:
+    sections, _ = select_sections(html_to_text(cover_html()))
+    assert "COVER" in sections
+    assert "COVERMARK" in sections["COVER"]
+    assert "Item 405 of Regulation S-K" in sections["COVER"]  # not mistaken for a heading
+    assert "widgets" not in sections["COVER"]
+    assert set(sections) == {"COVER", "1", "1A"}
+
+
+def test_no_cover_section_when_nothing_precedes_the_first_heading() -> None:
+    sections, _ = select_sections(html_to_text(wrapper_html()))
+    assert "COVER" not in sections
+
+
+def test_default_sections_include_cover_and_minor_items() -> None:
+    assert {"COVER", "2", "3", "5"} <= DEFAULT_SECTIONS
+
+
+def test_items_2_3_and_5_are_extracted() -> None:
+    filler = " ".join(["detail"] * 30)
+    html = (
+        "<div>Item 1. Business</div><p>" + filler + "</p>"
+        "<div>Item 2. Properties</div><p>" + filler + " PROPS</p>"
+        "<div>Item 3. Legal Proceedings</div><p>" + filler + " LEGAL</p>"
+        "<div>Item 5. Market for Registrant's Common Equity</div><p>" + filler + " DIVIDEND</p>"
+        "<div>Item 7. Management's Discussion</div><p>" + filler + "</p>"
+    )
+    sections, _ = select_sections(html_to_text(html))
+    assert "PROPS" in sections["2"] and "LEGAL" in sections["3"] and "DIVIDEND" in sections["5"]

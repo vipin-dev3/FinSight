@@ -2,7 +2,7 @@
  {
   "id": "financebench_id_03029",
   "doc_name": "3M_2018_10K",
-  "n_chunks": 432,
+  "n_chunks": 441,
   "status": "covered",
   "coverage": 0.994,
   "excluded": false,
@@ -18,13 +18,13 @@
  {
   "id": "financebench_id_04672",
   "doc_name": "3M_2018_10K",
-  "n_chunks": 432,
+  "n_chunks": 441,
   "status": "covered",
-  "coverage": 0.984,
+  "coverage": 0.985,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.984,
+    "coverage": 0.985,
     "best_chunk_fraction": 0.629,
     "best_chunk_section": "8",
     "preview": "Table of Contents  3M Company and Subsidiaries Consolidated Balance Shee t At December 31       December 31,   December 31,   (Dollars in millions, except per s"
@@ -34,7 +34,7 @@
  {
   "id": "financebench_id_00499",
   "doc_name": "3M_2022_10K",
-  "n_chunks": 458,
+  "n_chunks": 468,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -52,7 +52,7 @@
     "preview": "3M Company and Subsidiaries Consolidated Balance Sheet At December 31 (Dollars in millions, except per share amount) 2022 2021 Assets Current assets Cash and ca"
    },
    {
-    "coverage": 0.987,
+    "coverage": 0.988,
     "best_chunk_fraction": 0.636,
     "best_chunk_section": "8",
     "preview": "3M Company and Subsidiaries Consolidated Statement of Cash Flows Years ended December 31 (Millions) 2022 2021 2020 Cash Flows from Operating Activities Net inco"
@@ -62,7 +62,7 @@
  {
   "id": "financebench_id_01226",
   "doc_name": "3M_2022_10K",
-  "n_chunks": 458,
+  "n_chunks": 468,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -78,7 +78,7 @@
  {
   "id": "financebench_id_01865",
   "doc_name": "3M_2022_10K",
-  "n_chunks": 458,
+  "n_chunks": 468,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -94,9 +94,9 @@
  {
   "id": "financebench_id_02987",
   "doc_name": "ACTIVISIONBLIZZARD_2019_10K",
-  "n_chunks": 376,
+  "n_chunks": 386,
   "status": "covered",
-  "coverage": 0.981,
+  "coverage": 0.989,
   "excluded": false,
   "items": [
    {
@@ -106,8 +106,8 @@
     "preview": "Table of Contents ACTIVISION BLIZZARD, INC. AND SUBSIDIARIES CONSOLIDATED BALANCE SHEETS (Amounts in millions, except share data)   At December 31, 2019   At De"
    },
    {
-    "coverage": 0.96,
-    "best_chunk_fraction": 0.732,
+    "coverage": 0.989,
+    "best_chunk_fraction": 0.788,
     "best_chunk_section": "AR",
     "preview": "Table of Contents ACTIVISION BLIZZARD, INC. AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF OPERATIONS (Amounts in millions, except per share data)   For the Years "
    }
@@ -116,20 +116,20 @@
  {
   "id": "financebench_id_07966",
   "doc_name": "ACTIVISIONBLIZZARD_2019_10K",
-  "n_chunks": 376,
+  "n_chunks": 386,
   "status": "covered",
   "coverage": 0.989,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.96,
-    "best_chunk_fraction": 0.732,
+    "coverage": 0.989,
+    "best_chunk_fraction": 0.788,
     "best_chunk_section": "AR",
     "preview": "Table of Contents ACTIVISION BLIZZARD, INC. AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF OPERATIONS (Amounts in millions, except per share data)   For the Years "
    },
    {
     "coverage": 0.989,
-    "best_chunk_fraction": 0.39,
+    "best_chunk_fraction": 0.396,
     "best_chunk_section": "AR",
     "preview": "Table of Contents ACTIVISION BLIZZARD, INC. AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF CASH FLOWS (Amounts in millions)   For the Years Ended December 31,   20"
    }
@@ -138,20 +138,20 @@
  {
   "id": "financebench_id_04735",
   "doc_name": "ADOBE_2015_10K",
-  "n_chunks": 344,
+  "n_chunks": 361,
   "status": "covered",
-  "coverage": 0.988,
+  "coverage": 0.991,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.988,
-    "best_chunk_fraction": 0.647,
+    "coverage": 0.991,
+    "best_chunk_fraction": 0.66,
     "best_chunk_section": "8",
     "preview": "59  ADOBE SYSTEMS INCORPORATED  CONSOLIDATED BALANCE SHEETS (In thousands, except par value)   November 27, 2015 November 28, 2014 ASSETS Current assets:     Ca"
    },
    {
-    "coverage": 0.987,
-    "best_chunk_fraction": 0.38,
+    "coverage": 0.989,
+    "best_chunk_fraction": 0.394,
     "best_chunk_section": "8",
     "preview": "63 ADOBE SYSTEMS INCORPORATED  CONSOLIDATED STATEMENTS OF CASH FLOWS (In thousands)   Years Ended   November 27, 2015 November 28, 2014 November 29, 2013 Cash f"
    }
@@ -160,14 +160,14 @@
  {
   "id": "financebench_id_07507",
   "doc_name": "ADOBE_2016_10K",
-  "n_chunks": 335,
+  "n_chunks": 349,
   "status": "covered",
-  "coverage": 0.966,
+  "coverage": 0.978,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.966,
-    "best_chunk_fraction": 0.678,
+    "coverage": 0.978,
+    "best_chunk_fraction": 0.709,
     "best_chunk_section": "8",
     "preview": "Table of Contents 62 ADOBE SYSTEMS INCORPORATED CONSOLIDATED STATEMENTS OF INCOME (In thousands, except per share data)   Years Ended   December 2, 2016 Novembe"
    }
@@ -176,20 +176,20 @@
  {
   "id": "financebench_id_03856",
   "doc_name": "ADOBE_2017_10K",
-  "n_chunks": 319,
+  "n_chunks": 333,
   "status": "covered",
-  "coverage": 0.978,
+  "coverage": 0.983,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.978,
-    "best_chunk_fraction": 0.651,
+    "coverage": 0.983,
+    "best_chunk_fraction": 0.667,
     "best_chunk_section": "8",
     "preview": "Table of Contents 57  ADOBE SYSTEMS INCORPORATED  CONSOLIDATED BALANCE SHEETS (In thousands, except par value)   December 1, 2017 December 2, 2016 ASSETS Curren"
    },
    {
-    "coverage": 0.976,
-    "best_chunk_fraction": 0.399,
+    "coverage": 0.978,
+    "best_chunk_fraction": 0.408,
     "best_chunk_section": "8",
     "preview": "Table of Contents 61 ADOBE SYSTEMS INCORPORATED  CONSOLIDATED STATEMENTS OF CASH FLOWS (In thousands)   Years Ended   December 1, 2017 December 2, 2016 November"
    }
@@ -198,7 +198,7 @@
  {
   "id": "financebench_id_00438",
   "doc_name": "ADOBE_2022_10K",
-  "n_chunks": 307,
+  "n_chunks": 316,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -214,14 +214,14 @@
  {
   "id": "financebench_id_00591",
   "doc_name": "ADOBE_2022_10K",
-  "n_chunks": 307,
+  "n_chunks": 316,
   "status": "covered",
   "coverage": 0.99,
   "excluded": false,
   "items": [
    {
     "coverage": 0.99,
-    "best_chunk_fraction": 0.51,
+    "best_chunk_fraction": 0.522,
     "best_chunk_section": "8",
     "preview": "ADOBE INC.  CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions)   Years Ended   December 2, 2022 December 3, 2021 November 27, 2020 Cash flows from operating ac"
    }
@@ -230,7 +230,7 @@
  {
   "id": "financebench_id_01319",
   "doc_name": "AES_2022_10K",
-  "n_chunks": 710,
+  "n_chunks": 741,
   "status": "covered",
   "coverage": 0.981,
   "excluded": false,
@@ -246,7 +246,7 @@
  {
   "id": "financebench_id_00540",
   "doc_name": "AES_2022_10K",
-  "n_chunks": 710,
+  "n_chunks": 741,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -259,7 +259,7 @@
    },
    {
     "coverage": 0.962,
-    "best_chunk_fraction": 0.788,
+    "best_chunk_fraction": 0.802,
     "best_chunk_section": "8",
     "preview": "Consolidated Statements of Operations Years ended December 31, 2022, 2021, and 2020 2022 2021 2020 (in millions, except per share amounts) Revenue: Regulated $ "
    }
@@ -268,13 +268,13 @@
  {
   "id": "financebench_id_10420",
   "doc_name": "AES_2022_10K",
-  "n_chunks": 710,
+  "n_chunks": 741,
   "status": "covered",
-  "coverage": 0.989,
+  "coverage": 0.99,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.989,
+    "coverage": 0.99,
     "best_chunk_fraction": 0.389,
     "best_chunk_section": "8",
     "preview": "128  Consolidated Balance Sheets December 31, 2022 and 2021 2022 2021 (in millions, except share and per share data) ASSETS CURRENT ASSETS Cash and cash equival"
@@ -290,9 +290,9 @@
  {
   "id": "financebench_id_06655",
   "doc_name": "AMAZON_2017_10K",
-  "n_chunks": 226,
+  "n_chunks": 234,
   "status": "covered",
-  "coverage": 0.989,
+  "coverage": 0.993,
   "excluded": false,
   "items": [
    {
@@ -302,8 +302,8 @@
     "preview": "Table of Contents AMAZON.COM, INC. CONSOLIDATED STATEMENTS OF OPERATIONS (in millions, except per share data)     Year Ended December 31,   2015   2016   2017 N"
    },
    {
-    "coverage": 0.989,
-    "best_chunk_fraction": 0.638,
+    "coverage": 0.993,
+    "best_chunk_fraction": 0.64,
     "best_chunk_section": "8",
     "preview": "Table of Contents AMAZON.COM, INC. CONSOLIDATED BALANCE SHEETS (in millions, except per share data)     December 31,   2016   2017 ASSETS     Current assets:   "
    }
@@ -312,7 +312,7 @@
  {
   "id": "financebench_id_08135",
   "doc_name": "AMAZON_2017_10K",
-  "n_chunks": 226,
+  "n_chunks": 234,
   "status": "covered",
   "coverage": 0.989,
   "excluded": false,
@@ -328,7 +328,7 @@
  {
   "id": "financebench_id_08286",
   "doc_name": "AMAZON_2019_10K",
-  "n_chunks": 219,
+  "n_chunks": 225,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -344,14 +344,14 @@
  {
   "id": "financebench_id_03882",
   "doc_name": "AMCOR_2020_10K",
-  "n_chunks": 282,
+  "n_chunks": 291,
   "status": "covered",
   "coverage": 0.985,
   "excluded": false,
   "items": [
    {
     "coverage": 0.985,
-    "best_chunk_fraction": 0.602,
+    "best_chunk_fraction": 0.606,
     "best_chunk_section": "8",
     "preview": "Amcor plc and Subsidiaries Consolidated Balance Sheet (in millions) As of June 30, 2020 2019 Assets Current assets: Cash and cash equivalents $ 742.6  $ 601.6  "
    }
@@ -360,14 +360,14 @@
  {
   "id": "financebench_id_00799",
   "doc_name": "AMCOR_2023_10K",
-  "n_chunks": 274,
+  "n_chunks": 284,
   "status": "covered",
-  "coverage": 0.993,
+  "coverage": 1.0,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.993,
-    "best_chunk_fraction": 0.551,
+    "coverage": 1.0,
+    "best_chunk_fraction": 0.57,
     "best_chunk_section": "8",
     "preview": "Amcor plc and Subsidiaries Consolidated Balance Sheets ($ in millions, except share and per share data) As of June 30, 2023 2022 Assets Current assets: Cash and"
    }
@@ -376,14 +376,14 @@
  {
   "id": "financebench_id_01079",
   "doc_name": "AMCOR_2023_10K",
-  "n_chunks": 274,
+  "n_chunks": 284,
   "status": "covered",
   "coverage": 0.983,
   "excluded": false,
   "items": [
    {
     "coverage": 0.983,
-    "best_chunk_fraction": 0.637,
+    "best_chunk_fraction": 0.65,
     "best_chunk_section": "8",
     "preview": "On August 1, 2022, the Company completed the acquisition of 100% equity interest in a Czech Republic company that operates a world-class flexible packaging manu"
    }
@@ -392,7 +392,7 @@
  {
   "id": "financebench_id_01148",
   "doc_name": "AMCOR_2023_10K",
-  "n_chunks": 274,
+  "n_chunks": 284,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -408,7 +408,7 @@
  {
   "id": "financebench_id_00684",
   "doc_name": "AMCOR_2023_10K",
-  "n_chunks": 274,
+  "n_chunks": 284,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -424,7 +424,7 @@
  {
   "id": "financebench_id_03069",
   "doc_name": "AMD_2015_10K",
-  "n_chunks": 356,
+  "n_chunks": 373,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -437,7 +437,7 @@
    },
    {
     "coverage": 0.986,
-    "best_chunk_fraction": 0.517,
+    "best_chunk_fraction": 0.522,
     "best_chunk_section": "8",
     "preview": "Advanced Micro Devices, Inc. Consolidated Statements of Cash Flows    Year Ended   December 26,   2015   December 27,   2014   December 28,   2013   (In million"
    }
@@ -446,7 +446,7 @@
  {
   "id": "financebench_id_00222",
   "doc_name": "AMD_2022_10K",
-  "n_chunks": 323,
+  "n_chunks": 333,
   "status": "covered",
   "coverage": 0.991,
   "excluded": false,
@@ -462,7 +462,7 @@
  {
   "id": "financebench_id_00995",
   "doc_name": "AMD_2022_10K",
-  "n_chunks": 323,
+  "n_chunks": 333,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -478,7 +478,7 @@
  {
   "id": "financebench_id_01198",
   "doc_name": "AMD_2022_10K",
-  "n_chunks": 323,
+  "n_chunks": 333,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -494,7 +494,7 @@
  {
   "id": "financebench_id_00917",
   "doc_name": "AMD_2022_10K",
-  "n_chunks": 323,
+  "n_chunks": 333,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -510,7 +510,7 @@
  {
   "id": "financebench_id_01279",
   "doc_name": "AMD_2022_10K",
-  "n_chunks": 323,
+  "n_chunks": 333,
   "status": "covered",
   "coverage": 0.981,
   "excluded": false,
@@ -526,14 +526,14 @@
  {
   "id": "financebench_id_00563",
   "doc_name": "AMD_2022_10K",
-  "n_chunks": 323,
+  "n_chunks": 333,
   "status": "covered",
   "coverage": 0.962,
   "excluded": false,
   "items": [
    {
     "coverage": 0.962,
-    "best_chunk_fraction": 0.83,
+    "best_chunk_fraction": 0.842,
     "best_chunk_section": "7",
     "preview": "Year Ended December 31, 2022 December 25, 2021 (In millions) Net revenue: Data Center $ 6,043  $ 3,694  Client 6,201  6,887  Gaming 6,805  5,607  Embedded 4,552"
    }
@@ -542,7 +542,7 @@
  {
   "id": "financebench_id_00757",
   "doc_name": "AMD_2022_10K",
-  "n_chunks": 323,
+  "n_chunks": 333,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -558,15 +558,15 @@
  {
   "id": "financebench_id_00476",
   "doc_name": "AMERICANEXPRESS_2022_10K",
-  "n_chunks": 466,
-  "status": "missing",
-  "coverage": 0.041,
+  "n_chunks": 479,
+  "status": "covered",
+  "coverage": 1.0,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.041,
-    "best_chunk_fraction": 0.041,
-    "best_chunk_section": "7",
+    "coverage": 1.0,
+    "best_chunk_fraction": 1.0,
+    "best_chunk_section": "COVER",
     "preview": "Registrants telephone number, including area code: (212) 640-2000 Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol"
    }
   ]
@@ -574,14 +574,14 @@
  {
   "id": "financebench_id_01028",
   "doc_name": "AMERICANEXPRESS_2022_10K",
-  "n_chunks": 466,
+  "n_chunks": 479,
   "status": "covered",
-  "coverage": 0.894,
+  "coverage": 0.902,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.894,
-    "best_chunk_fraction": 0.788,
+    "coverage": 0.902,
+    "best_chunk_fraction": 0.806,
     "best_chunk_section": "8",
     "preview": "(Millions) United States EMEA APAC LACC Other Unallocated Consolidated 2022 Total revenues net of interest expense $ 41,396  $ 4,871  $ 3,835  $ 2,917  $ (157) "
    }
@@ -590,7 +590,7 @@
  {
   "id": "financebench_id_00723",
   "doc_name": "AMERICANEXPRESS_2022_10K",
-  "n_chunks": 466,
+  "n_chunks": 479,
   "status": "covered",
   "coverage": 0.974,
   "excluded": false,
@@ -606,7 +606,7 @@
  {
   "id": "financebench_id_00720",
   "doc_name": "AMERICANEXPRESS_2022_10K",
-  "n_chunks": 466,
+  "n_chunks": 479,
   "status": "covered",
   "coverage": 0.974,
   "excluded": false,
@@ -622,7 +622,7 @@
  {
   "id": "financebench_id_01351",
   "doc_name": "AMERICANEXPRESS_2022_10K",
-  "n_chunks": 466,
+  "n_chunks": 479,
   "status": "covered",
   "coverage": 0.962,
   "excluded": false,
@@ -638,14 +638,14 @@
  {
   "id": "financebench_id_01964",
   "doc_name": "AMERICANEXPRESS_2022_10K",
-  "n_chunks": 466,
+  "n_chunks": 479,
   "status": "covered",
   "coverage": 0.982,
   "excluded": false,
   "items": [
    {
     "coverage": 0.982,
-    "best_chunk_fraction": 0.507,
+    "best_chunk_fraction": 0.525,
     "best_chunk_section": "8",
     "preview": "CONSOLIDATED BALANCE SHEETS December 31 (Millions, except share data) 2022 2021 Assets Cash and cash equivalents Cash and due from banks (includes restricted ca"
    }
@@ -654,7 +654,7 @@
  {
   "id": "financebench_id_01981",
   "doc_name": "AMERICANEXPRESS_2022_10K",
-  "n_chunks": 466,
+  "n_chunks": 479,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -670,7 +670,7 @@
  {
   "id": "financebench_id_05718",
   "doc_name": "AMERICANWATERWORKS_2020_10K",
-  "n_chunks": 460,
+  "n_chunks": 506,
   "status": "covered",
   "coverage": 0.99,
   "excluded": false,
@@ -686,7 +686,7 @@
  {
   "id": "financebench_id_04254",
   "doc_name": "AMERICANWATERWORKS_2021_10K",
-  "n_chunks": 479,
+  "n_chunks": 525,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -699,7 +699,7 @@
    },
    {
     "coverage": 0.986,
-    "best_chunk_fraction": 0.306,
+    "best_chunk_fraction": 0.328,
     "best_chunk_section": "8",
     "preview": "Table of Contents American Water Works Company, Inc. and Subsidiary Companies Consolidated Statements of Cash Flows (In millions)   For the Years Ended December"
    }
@@ -708,7 +708,7 @@
  {
   "id": "financebench_id_00070",
   "doc_name": "AMERICANWATERWORKS_2022_10K",
-  "n_chunks": 458,
+  "n_chunks": 506,
   "status": "covered",
   "coverage": 0.986,
   "excluded": false,
@@ -730,14 +730,14 @@
  {
   "id": "financebench_id_02608",
   "doc_name": "BESTBUY_2017_10K",
-  "n_chunks": 260,
-  "status": "missing",
-  "coverage": 0.43,
+  "n_chunks": 277,
+  "status": "covered",
+  "coverage": 1.0,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.43,
-    "best_chunk_fraction": 0.268,
+    "coverage": 1.0,
+    "best_chunk_fraction": 0.604,
     "best_chunk_section": "8",
     "preview": "Table of Contents Consolidated Statements of Earnings $ and shares in millions, except per share amounts Fiscal Years Ended  January 28, 2017  January 30, 2016 "
    }
@@ -746,14 +746,14 @@
  {
   "id": "financebench_id_04417",
   "doc_name": "BESTBUY_2019_10K",
-  "n_chunks": 263,
-  "status": "missing",
-  "coverage": 0.426,
+  "n_chunks": 280,
+  "status": "covered",
+  "coverage": 0.991,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.426,
-    "best_chunk_fraction": 0.374,
+    "coverage": 0.991,
+    "best_chunk_fraction": 0.715,
     "best_chunk_section": "8",
     "preview": "Table of Contents Consolidated Balance Sheets $ in millions, except per share and share amounts   February 2, 2019  February 3, 2018 Assets     Current assets  "
    }
@@ -762,14 +762,14 @@
  {
   "id": "financebench_id_00685",
   "doc_name": "BESTBUY_2023_10K",
-  "n_chunks": 216,
+  "n_chunks": 231,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
   "items": [
    {
     "coverage": 1.0,
-    "best_chunk_fraction": 0.857,
+    "best_chunk_fraction": 0.888,
     "best_chunk_section": "8",
     "preview": "Consolidated Statements of Earnings $ and shares in millions, except per share amounts                           Fiscal Years Ended January 28, 2023   January 2"
    }
@@ -778,7 +778,7 @@
  {
   "id": "financebench_id_01077",
   "doc_name": "BESTBUY_2023_10K",
-  "n_chunks": 216,
+  "n_chunks": 231,
   "status": "covered",
   "coverage": 0.978,
   "excluded": false,
@@ -794,14 +794,14 @@
  {
   "id": "financebench_id_01275",
   "doc_name": "BESTBUY_2023_10K",
-  "n_chunks": 216,
+  "n_chunks": 231,
   "status": "covered",
-  "coverage": 0.983,
+  "coverage": 0.985,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.983,
-    "best_chunk_fraction": 0.494,
+    "coverage": 0.985,
+    "best_chunk_fraction": 0.5,
     "best_chunk_section": "8",
     "preview": "Consolidated Statements of Cash Flows $ in millions                             Fiscal Years Ended January 28, 2023   January 29, 2022   January 30, 2021 Operat"
    }
@@ -810,14 +810,14 @@
  {
   "id": "financebench_id_04660",
   "doc_name": "BLOCK_2016_10K",
-  "n_chunks": 292,
-  "status": "missing",
-  "coverage": 0.11,
+  "n_chunks": 304,
+  "status": "covered",
+  "coverage": 0.984,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.11,
-    "best_chunk_fraction": 0.062,
+    "coverage": 0.984,
+    "best_chunk_fraction": 0.531,
     "best_chunk_section": "8",
     "preview": "SQUARE,INC. CONSOLIDATEDBALANCESHEETS (In thousands, except share and per share data)  December31,  2016  2015 Assets    Currentassets:    Cashandcashequivalent"
    }
@@ -826,14 +826,14 @@
  {
   "id": "financebench_id_03838",
   "doc_name": "BLOCK_2020_10K",
-  "n_chunks": 444,
-  "status": "missing",
-  "coverage": 0.405,
+  "n_chunks": 455,
+  "status": "covered",
+  "coverage": 0.988,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.405,
-    "best_chunk_fraction": 0.209,
+    "coverage": 0.988,
+    "best_chunk_fraction": 0.598,
     "best_chunk_section": "8",
     "preview": "SQUARE, INC. CONSOLIDATED STATEMENTS OF OPERATIONS (In thousands, except per share data) Year Ended December 31, 2020 2019 2018 Revenue: Transaction-basedrevenu"
    }
@@ -842,14 +842,14 @@
  {
   "id": "financebench_id_07661",
   "doc_name": "BLOCK_2020_10K",
-  "n_chunks": 444,
-  "status": "missing",
-  "coverage": 0.319,
+  "n_chunks": 455,
+  "status": "covered",
+  "coverage": 0.986,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.319,
-    "best_chunk_fraction": 0.125,
+    "coverage": 0.986,
+    "best_chunk_fraction": 0.316,
     "best_chunk_section": "8",
     "preview": "SQUARE, INC. CONSOLIDATED STATEMENTS OF CASH FLOWS (In thousands) Year Ended December 31, 2020 2019 2018 Cash flows from operating activities: Netincome(loss) $"
    }
@@ -858,14 +858,14 @@
  {
   "id": "financebench_id_10285",
   "doc_name": "BOEING_2018_10K",
-  "n_chunks": 301,
+  "n_chunks": 310,
   "status": "covered",
-  "coverage": 0.979,
+  "coverage": 0.995,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.979,
-    "best_chunk_fraction": 0.597,
+    "coverage": 0.995,
+    "best_chunk_fraction": 0.616,
     "best_chunk_section": "8",
     "preview": "Table of Contents The Boeing Company and Subsidiaries Consolidated Statements of Financial Position  (Dollarsinmillions,exceptpersharedata)    December 31, 2018"
    }
@@ -874,7 +874,7 @@
  {
   "id": "financebench_id_00517",
   "doc_name": "BOEING_2022_10K",
-  "n_chunks": 327,
+  "n_chunks": 336,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -890,7 +890,7 @@
  {
   "id": "financebench_id_01091",
   "doc_name": "BOEING_2022_10K",
-  "n_chunks": 327,
+  "n_chunks": 336,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -906,7 +906,7 @@
  {
   "id": "financebench_id_00678",
   "doc_name": "BOEING_2022_10K",
-  "n_chunks": 327,
+  "n_chunks": 336,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -922,7 +922,7 @@
  {
   "id": "financebench_id_01290",
   "doc_name": "BOEING_2022_10K",
-  "n_chunks": 327,
+  "n_chunks": 336,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -950,7 +950,7 @@
  {
   "id": "financebench_id_00464",
   "doc_name": "BOEING_2022_10K",
-  "n_chunks": 327,
+  "n_chunks": 336,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -966,7 +966,7 @@
  {
   "id": "financebench_id_00494",
   "doc_name": "BOEING_2022_10K",
-  "n_chunks": 327,
+  "n_chunks": 336,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -982,14 +982,14 @@
  {
   "id": "financebench_id_00585",
   "doc_name": "BOEING_2022_10K",
-  "n_chunks": 327,
+  "n_chunks": 336,
   "status": "covered",
   "coverage": 0.985,
   "excluded": false,
   "items": [
    {
     "coverage": 0.985,
-    "best_chunk_fraction": 0.748,
+    "best_chunk_fraction": 0.765,
     "best_chunk_section": "8",
     "preview": "The Boeing Company and Subsidiaries Consolidated Statements of Operations (Dollars in millions, except per share data)       Years ended December 31, 2022 2021 "
    }
@@ -998,19 +998,19 @@
  {
   "id": "financebench_id_03473",
   "doc_name": "COCACOLA_2017_10K",
-  "n_chunks": 566,
+  "n_chunks": 589,
   "status": "covered",
-  "coverage": 0.985,
+  "coverage": 0.986,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.944,
-    "best_chunk_fraction": 0.476,
+    "coverage": 0.981,
+    "best_chunk_fraction": 0.507,
     "best_chunk_section": "8",
     "preview": "THE COCA-COLA COMPANY AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF INCOME Year Ended December 31, 2017   2016   2015 (In millions except per share data)     NET "
    },
    {
-    "coverage": 0.985,
+    "coverage": 0.986,
     "best_chunk_fraction": 0.567,
     "best_chunk_section": "8",
     "preview": "THE COCA-COLA COMPANY AND SUBSIDIARIES CONSOLIDATED BALANCE SHEETS December 31, 2017   2016 (In millions except par value)     ASSETS     CURRENT ASSETS     Cas"
@@ -1020,14 +1020,14 @@
  {
   "id": "financebench_id_09724",
   "doc_name": "COCACOLA_2021_10K",
-  "n_chunks": 491,
+  "n_chunks": 522,
   "status": "covered",
-  "coverage": 0.947,
+  "coverage": 0.958,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.947,
-    "best_chunk_fraction": 0.532,
+    "coverage": 0.958,
+    "best_chunk_fraction": 0.56,
     "best_chunk_section": "8",
     "preview": "THE COCA-COLA COMPANY AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF INCOME (In millions except per share data) Year Ended December 31, 2021 2020 2019 Net Operatin"
    }
@@ -1036,20 +1036,20 @@
  {
   "id": "financebench_id_06272",
   "doc_name": "COCACOLA_2022_10K",
-  "n_chunks": 493,
+  "n_chunks": 524,
   "status": "covered",
-  "coverage": 0.982,
+  "coverage": 0.985,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.942,
-    "best_chunk_fraction": 0.643,
+    "coverage": 0.948,
+    "best_chunk_fraction": 0.662,
     "best_chunk_section": "8",
     "preview": "THE COCA-COLA COMPANY AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF INCOME (In millions except per share data) Year Ended December 31, 2022 2021 2020 Net Operatin"
    },
    {
-    "coverage": 0.982,
-    "best_chunk_fraction": 0.407,
+    "coverage": 0.985,
+    "best_chunk_fraction": 0.435,
     "best_chunk_section": "8",
     "preview": "THE COCA-COLA COMPANY AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions) Year Ended December 31, 2022 2021 2020 Operating Activities     Conso"
    }
@@ -1058,20 +1058,20 @@
  {
   "id": "financebench_id_10130",
   "doc_name": "CORNING_2020_10K",
-  "n_chunks": 318,
-  "status": "missing",
-  "coverage": 0.295,
+  "n_chunks": 327,
+  "status": "covered",
+  "coverage": 0.992,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.295,
-    "best_chunk_fraction": 0.219,
+    "coverage": 0.988,
+    "best_chunk_fraction": 0.73,
     "best_chunk_section": "AR",
     "preview": "Index       Consolidated Statements of Income Corning Incorporated and Subsidiary Companies                    YearendedDecember31, (Inmillions,exceptpershaream"
    },
    {
-    "coverage": 0.179,
-    "best_chunk_fraction": 0.141,
+    "coverage": 0.992,
+    "best_chunk_fraction": 0.584,
     "best_chunk_section": "AR",
     "preview": "Index     Consolidated Balance Sheets Corning Incorporated and Subsidiary Companies              December31, (Inmillions,exceptshareandpershareamounts) 2020  20"
    }
@@ -1080,14 +1080,14 @@
  {
   "id": "financebench_id_02981",
   "doc_name": "CORNING_2021_10K",
-  "n_chunks": 305,
-  "status": "missing",
-  "coverage": 0.262,
+  "n_chunks": 314,
+  "status": "covered",
+  "coverage": 0.991,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.262,
-    "best_chunk_fraction": 0.206,
+    "coverage": 0.991,
+    "best_chunk_fraction": 0.582,
     "best_chunk_section": "AR",
     "preview": "TableofContents   Consolidated Statements of Income  Corning Incorporated and Subsidiary Companies     YearendedDecember31,  (Inmillions,exceptpershareamounts) "
    }
@@ -1096,7 +1096,7 @@
  {
   "id": "financebench_id_01346",
   "doc_name": "CORNING_2022_10K",
-  "n_chunks": 268,
+  "n_chunks": 276,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -1112,14 +1112,14 @@
  {
   "id": "financebench_id_00005",
   "doc_name": "CORNING_2022_10K",
-  "n_chunks": 268,
+  "n_chunks": 276,
   "status": "covered",
-  "coverage": 0.988,
+  "coverage": 0.996,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.988,
-    "best_chunk_fraction": 0.66,
+    "coverage": 0.996,
+    "best_chunk_fraction": 0.671,
     "best_chunk_section": "AR",
     "preview": "Consolidated Balance Sheets Corning Incorporated and Subsidiary Companies       December 31,   (in millions, except share and per share amounts)   2022   2021  "
    }
@@ -1128,14 +1128,14 @@
  {
   "id": "financebench_id_04209",
   "doc_name": "COSTCO_2021_10K",
-  "n_chunks": 168,
+  "n_chunks": 176,
   "status": "covered",
-  "coverage": 0.991,
+  "coverage": 0.992,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.991,
-    "best_chunk_fraction": 0.704,
+    "coverage": 0.992,
+    "best_chunk_fraction": 0.725,
     "best_chunk_section": "8",
     "preview": "Table of Contents COSTCO WHOLESALE CORPORATION CONSOLIDATED BALANCE SHEETS (amounts in millions, except par value and share data) August 29, 2021 August 30, 202"
    }
@@ -1144,21 +1144,21 @@
  {
   "id": "financebench_id_05915",
   "doc_name": "CVSHEALTH_2018_10K",
-  "n_chunks": 322,
+  "n_chunks": 332,
   "status": "missing",
-  "coverage": 0.007,
+  "coverage": 0.126,
   "excluded": true,
   "items": [
    {
-    "coverage": 0.007,
-    "best_chunk_fraction": 0.007,
-    "best_chunk_section": "1",
+    "coverage": 0.126,
+    "best_chunk_fraction": 0.072,
+    "best_chunk_section": "AR",
     "preview": "ConsolidatedStatementsofOperations  FortheYearsEndedDecember31, In millions, except per share amounts 2018  2017  2016 Revenues:      Products $ 183,910 $ 180,0"
    },
    {
-    "coverage": 0.0,
-    "best_chunk_fraction": 0.0,
-    "best_chunk_section": "",
+    "coverage": 0.108,
+    "best_chunk_fraction": 0.047,
+    "best_chunk_section": "AR",
     "preview": "ConsolidatedBalanceSheets  AtDecember31, In millions, except per share amounts 2018  2017 Assets:    Cashandcashequivalents $ 4,059 $ 1,696 Investments 2,522  1"
    }
   ]
@@ -1166,13 +1166,13 @@
  {
   "id": "financebench_id_00790",
   "doc_name": "CVSHEALTH_2022_10K",
-  "n_chunks": 680,
+  "n_chunks": 693,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.986,
+    "coverage": 0.987,
     "best_chunk_fraction": 0.59,
     "best_chunk_section": "8",
     "preview": "Consolidated Statements of Operations For the Years Ended December 31, In millions, except per share amounts 2022 2021 2020 Revenues:       Products $ 226,616 $"
@@ -1188,14 +1188,14 @@
  {
   "id": "financebench_id_01107",
   "doc_name": "CVSHEALTH_2022_10K",
-  "n_chunks": 680,
+  "n_chunks": 693,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.915,
-    "best_chunk_fraction": 0.851,
+    "coverage": 0.996,
+    "best_chunk_fraction": 0.908,
     "best_chunk_section": "8",
     "preview": "Usual and Customary Pricing Litigation The Company and certain current and former directors and officers are named as a defendant in a number of lawsuits that a"
    },
@@ -1216,15 +1216,15 @@
  {
   "id": "financebench_id_01244",
   "doc_name": "CVSHEALTH_2022_10K",
-  "n_chunks": 680,
+  "n_chunks": 693,
   "status": "covered",
-  "coverage": 0.938,
+  "coverage": 1.0,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.938,
-    "best_chunk_fraction": 0.938,
-    "best_chunk_section": "7",
+    "coverage": 1.0,
+    "best_chunk_fraction": 1.0,
+    "best_chunk_section": "5",
     "preview": "Dividends During 2022, 2021 and 2020, the quarterly cash dividend was $0.55, $0.50 and $0.50 per share, respectively."
    }
   ]
@@ -1232,19 +1232,19 @@
  {
   "id": "financebench_id_04103",
   "doc_name": "GENERALMILLS_2019_10K",
-  "n_chunks": 243,
+  "n_chunks": 252,
   "status": "covered",
-  "coverage": 0.989,
+  "coverage": 0.99,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.986,
-    "best_chunk_fraction": 0.77,
+    "coverage": 0.987,
+    "best_chunk_fraction": 0.781,
     "best_chunk_section": "8",
     "preview": "Table of Contents Consolidated Statements of Earnings GENERAL MILLS, INC. AND SUBSIDIARIES (In Millions, Except per Share Data)       Fiscal Year       2019   2"
    },
    {
-    "coverage": 0.989,
+    "coverage": 0.99,
     "best_chunk_fraction": 0.857,
     "best_chunk_section": "8",
     "preview": "Table of Contents Consolidated Balance Sheets GENERAL MILLS, INC. AND SUBSIDIARIES (In Millions, Except Par Value)       May 26,   2019  May 27,   2018    ASSET"
@@ -1254,14 +1254,14 @@
  {
   "id": "financebench_id_03471",
   "doc_name": "GENERALMILLS_2020_10K",
-  "n_chunks": 292,
+  "n_chunks": 300,
   "status": "covered",
-  "coverage": 0.984,
+  "coverage": 0.989,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.984,
-    "best_chunk_fraction": 0.812,
+    "coverage": 0.989,
+    "best_chunk_fraction": 0.821,
     "best_chunk_section": "8",
     "preview": "50    Consolidated Balance Sheets  GENERAL MILLS, INC. AND SUBSIDIARIES  (In Millions, Except Par Value)    May 31, 2020  May 26, 2019  ASSETS          Current "
    }
@@ -1270,13 +1270,13 @@
  {
   "id": "financebench_id_04854",
   "doc_name": "GENERALMILLS_2020_10K",
-  "n_chunks": 292,
+  "n_chunks": 300,
   "status": "covered",
-  "coverage": 0.98,
+  "coverage": 0.981,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.98,
+    "coverage": 0.981,
     "best_chunk_fraction": 0.328,
     "best_chunk_section": "8",
     "preview": "52    Consolidated Statements of Cash Flows  GENERAL MILLS, INC. AND SUBSIDIARIES  (In Millions)    Fiscal Year    2020  2019  2018  Cash Flows - Operating Acti"
@@ -1286,7 +1286,7 @@
  {
   "id": "financebench_id_10136",
   "doc_name": "GENERALMILLS_2022_10K",
-  "n_chunks": 214,
+  "n_chunks": 222,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -1308,14 +1308,14 @@
  {
   "id": "financebench_id_00956",
   "doc_name": "JOHNSON_JOHNSON_2022_10K",
-  "n_chunks": 374,
+  "n_chunks": 393,
   "status": "covered",
-  "coverage": 0.946,
+  "coverage": 0.974,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.946,
-    "best_chunk_fraction": 0.902,
+    "coverage": 0.974,
+    "best_chunk_fraction": 0.915,
     "best_chunk_section": "7",
     "preview": "Results of Operations Analysis of Consolidated Sales For discussion on results of operations and financial condition pertaining to the fiscal years 2021 and 202"
    }
@@ -1324,14 +1324,14 @@
  {
   "id": "financebench_id_00669",
   "doc_name": "JOHNSON_JOHNSON_2022_10K",
-  "n_chunks": 374,
+  "n_chunks": 393,
   "status": "covered",
   "coverage": 0.983,
   "excluded": false,
   "items": [
    {
     "coverage": 0.983,
-    "best_chunk_fraction": 0.559,
+    "best_chunk_fraction": 0.583,
     "best_chunk_section": "7",
     "preview": "Analysis of Consolidated Earnings Before Provision for Taxes on Income Consolidated earnings before provision for taxes on income was $21.7 billion and $22.8 bi"
    }
@@ -1340,7 +1340,7 @@
  {
   "id": "financebench_id_00711",
   "doc_name": "JOHNSON_JOHNSON_2022_10K",
-  "n_chunks": 374,
+  "n_chunks": 393,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -1362,14 +1362,14 @@
  {
   "id": "financebench_id_00206",
   "doc_name": "JPMORGAN_2022_10K",
-  "n_chunks": 977,
+  "n_chunks": 987,
   "status": "covered",
-  "coverage": 0.973,
+  "coverage": 1.0,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.973,
-    "best_chunk_fraction": 0.973,
+    "coverage": 1.0,
+    "best_chunk_fraction": 1.0,
     "best_chunk_section": "1",
     "preview": "Overview JPMorgan Chase & Co. (JPMorgan Chase or the Firm,  NYSE: JPM), a financial holding company incorporated under  Delaware law in 1968, is a leading finan"
    }
@@ -1378,20 +1378,20 @@
  {
   "id": "financebench_id_10499",
   "doc_name": "KRAFTHEINZ_2019_10K",
-  "n_chunks": 419,
+  "n_chunks": 428,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
   "items": [
    {
     "coverage": 1.0,
-    "best_chunk_fraction": 0.858,
+    "best_chunk_fraction": 0.861,
     "best_chunk_section": "8",
     "preview": "The Kraft Heinz Company Consolidated Statements of Income (in millions, except per share data)   December 28, 2019 December 29, 2018 December 30, 2017 Net sales"
    },
    {
     "coverage": 0.996,
-    "best_chunk_fraction": 0.562,
+    "best_chunk_fraction": 0.578,
     "best_chunk_section": "8",
     "preview": "The Kraft Heinz Company Consolidated Balance Sheets (in millions, except per share data)   December 28, 2019 December 29, 2018 ASSETS     Cash and cash equivale"
    }
@@ -1400,20 +1400,20 @@
  {
   "id": "financebench_id_04412",
   "doc_name": "LOCKHEEDMARTIN_2020_10K",
-  "n_chunks": 425,
+  "n_chunks": 437,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
   "items": [
    {
     "coverage": 1.0,
-    "best_chunk_fraction": 0.597,
+    "best_chunk_fraction": 0.602,
     "best_chunk_section": "8",
     "preview": "Table of Contents Lockheed Martin Corporation Consolidated Statements of Earnings (in millions, except per share data)     Years Ended December 31, 2020 2019 20"
    },
    {
     "coverage": 0.99,
-    "best_chunk_fraction": 0.602,
+    "best_chunk_fraction": 0.627,
     "best_chunk_section": "8",
     "preview": "Table of Contents Lockheed Martin Corporation Consolidated Balance Sheets (in millions, except par value)     December 31, 2020 2019 Assets Current assets Cash "
    }
@@ -1422,14 +1422,14 @@
  {
   "id": "financebench_id_03031",
   "doc_name": "LOCKHEEDMARTIN_2021_10K",
-  "n_chunks": 422,
+  "n_chunks": 435,
   "status": "covered",
   "coverage": 0.99,
   "excluded": false,
   "items": [
    {
     "coverage": 0.99,
-    "best_chunk_fraction": 0.592,
+    "best_chunk_fraction": 0.607,
     "best_chunk_section": "8",
     "preview": "Table of Contents Lockheed Martin Corporation Consolidated Balance Sheets (in millions, except par value)     December 31, 2021 2020 Assets Current assets Cash "
    }
@@ -1438,13 +1438,13 @@
  {
   "id": "financebench_id_03718",
   "doc_name": "LOCKHEEDMARTIN_2022_10K",
-  "n_chunks": 409,
+  "n_chunks": 421,
   "status": "covered",
-  "coverage": 0.979,
+  "coverage": 0.989,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.979,
+    "coverage": 0.989,
     "best_chunk_fraction": 0.553,
     "best_chunk_section": "8",
     "preview": "Lockheed Martin Corporation Consolidated Statements of Earnings (in millions, except per share data)     Years Ended December 31, 2022 2021 2020 Net sales Produ"
@@ -1454,14 +1454,14 @@
  {
   "id": "financebench_id_04171",
   "doc_name": "MGMRESORTS_2018_10K",
-  "n_chunks": 356,
+  "n_chunks": 372,
   "status": "covered",
-  "coverage": 0.806,
+  "coverage": 0.992,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.806,
-    "best_chunk_fraction": 0.645,
+    "coverage": 0.992,
+    "best_chunk_fraction": 0.768,
     "best_chunk_section": "8",
     "preview": "MGMRESORTSINTERNATIONALANDSUBSIDIARIES CONSOLIDATEDBALANCESHEETS (Inthousands,exceptsharedata)      December31,    2018   2017  ASSETS  Currentassets         Ca"
    }
@@ -1470,20 +1470,20 @@
  {
   "id": "financebench_id_03849",
   "doc_name": "MGMRESORTS_2020_10K",
-  "n_chunks": 424,
-  "status": "partial",
-  "coverage": 0.749,
+  "n_chunks": 434,
+  "status": "covered",
+  "coverage": 0.992,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.749,
-    "best_chunk_fraction": 0.532,
+    "coverage": 0.992,
+    "best_chunk_fraction": 0.555,
     "best_chunk_section": "8",
     "preview": "MGM RESORTS INTERNATIONAL AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF OPERATIONS (In thousands, except per share data)     Year Ended December 31,       2020   "
    },
    {
-    "coverage": 0.452,
-    "best_chunk_fraction": 0.204,
+    "coverage": 0.988,
+    "best_chunk_fraction": 0.32,
     "best_chunk_section": "8",
     "preview": " MGM RESORTS INTERNATIONAL AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF CASH FLOWS (In thousands)     Year Ended December 31,       2020     2019     2018   Cash"
    }
@@ -1492,15 +1492,15 @@
  {
   "id": "financebench_id_01254",
   "doc_name": "MGMRESORTS_2022_10K",
-  "n_chunks": 369,
-  "status": "missing",
-  "coverage": 0.111,
+  "n_chunks": 382,
+  "status": "covered",
+  "coverage": 1.0,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.111,
-    "best_chunk_fraction": 0.111,
-    "best_chunk_section": "8",
+    "coverage": 1.0,
+    "best_chunk_fraction": 1.0,
+    "best_chunk_section": "5",
     "preview": ". We maintained an annual dividend of $0.01 per share throughout 2022."
    }
   ]
@@ -1508,14 +1508,14 @@
  {
   "id": "financebench_id_04700",
   "doc_name": "MICROSOFT_2016_10K",
-  "n_chunks": 235,
+  "n_chunks": 243,
   "status": "covered",
   "coverage": 0.987,
   "excluded": false,
   "items": [
    {
     "coverage": 0.987,
-    "best_chunk_fraction": 0.943,
+    "best_chunk_fraction": 0.948,
     "best_chunk_section": "8",
     "preview": "Table of Contents   PART II Item 8   ITEM 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA INCOME STATEMENTS   (In millions, except per share amounts)            "
    }
@@ -1524,14 +1524,14 @@
  {
   "id": "financebench_id_00552",
   "doc_name": "MICROSOFT_2023_10K",
-  "n_chunks": 272,
+  "n_chunks": 281,
   "status": "covered",
-  "coverage": 0.982,
+  "coverage": 0.991,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.982,
-    "best_chunk_fraction": 0.558,
+    "coverage": 0.991,
+    "best_chunk_fraction": 0.576,
     "best_chunk_section": "8",
     "preview": "BALANCE SHEETS    (In millions)                   June 30,   2023  2022        Assets       Current assets:       Cash and cash equivalents  $ 34,704 $ 13,931  "
    }
@@ -1540,7 +1540,7 @@
  {
   "id": "financebench_id_04458",
   "doc_name": "NETFLIX_2015_10K",
-  "n_chunks": 186,
+  "n_chunks": 195,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -1553,7 +1553,7 @@
    },
    {
     "coverage": 0.982,
-    "best_chunk_fraction": 0.468,
+    "best_chunk_fraction": 0.473,
     "best_chunk_section": "AR",
     "preview": "Table of Contents NETFLIX, INC. CONSOLIDATED STATEMENTS OF CASH FLOWS (in thousands)     Year Ended December 31,     2015   2014   2013 Cash flows from operatin"
    }
@@ -1562,14 +1562,14 @@
  {
   "id": "financebench_id_03282",
   "doc_name": "NETFLIX_2017_10K",
-  "n_chunks": 193,
+  "n_chunks": 202,
   "status": "covered",
-  "coverage": 0.989,
+  "coverage": 0.99,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.989,
-    "best_chunk_fraction": 0.787,
+    "coverage": 0.99,
+    "best_chunk_fraction": 0.789,
     "best_chunk_section": "AR",
     "preview": "Table of Contents NETFLIX, INC. CONSOLIDATED BALANCE SHEETS (in thousands, except share and per share data)       As of December 31,     2017   2016 Assets     "
    }
@@ -1578,7 +1578,7 @@
  {
   "id": "financebench_id_04302",
   "doc_name": "NIKE_2018_10K",
-  "n_chunks": 300,
+  "n_chunks": 313,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -1594,14 +1594,14 @@
  {
   "id": "financebench_id_03531",
   "doc_name": "NIKE_2019_10K",
-  "n_chunks": 293,
+  "n_chunks": 304,
   "status": "covered",
   "coverage": 0.99,
   "excluded": false,
   "items": [
    {
     "coverage": 0.99,
-    "best_chunk_fraction": 0.598,
+    "best_chunk_fraction": 0.604,
     "best_chunk_section": "8",
     "preview": "Table of Contents NIKE, INC. CONSOLIDATED BALANCE SHEETS   MAY 31, (Dollars in millions) 2019 2018 ASSETS     Current assets:     Cash and equivalents $ 4,466 $"
    }
@@ -1610,7 +1610,7 @@
  {
   "id": "financebench_id_04080",
   "doc_name": "NIKE_2021_10K",
-  "n_chunks": 338,
+  "n_chunks": 348,
   "status": "covered",
   "coverage": 0.991,
   "excluded": false,
@@ -1623,7 +1623,7 @@
    },
    {
     "coverage": 0.991,
-    "best_chunk_fraction": 0.609,
+    "best_chunk_fraction": 0.628,
     "best_chunk_section": "8",
     "preview": "Table of Contents NIKE, INC. CONSOLIDATED BALANCE SHEETS MAY 31, (In millions) 2021 2020 ASSETS Current assets: Cash and equivalents $ 9,889 $ 8,348  Short-term"
    }
@@ -1632,14 +1632,14 @@
  {
   "id": "financebench_id_01163",
   "doc_name": "NIKE_2023_10K",
-  "n_chunks": 306,
+  "n_chunks": 317,
   "status": "covered",
   "coverage": 0.985,
   "excluded": false,
   "items": [
    {
     "coverage": 0.985,
-    "best_chunk_fraction": 0.468,
+    "best_chunk_fraction": 0.495,
     "best_chunk_section": "8",
     "preview": "NIKE, INC. CONSOLIDATED STATEMENTS OF CASH FLOWS YEAR ENDED MAY 31, (Dollars in millions) 2023 2022 2021 Cash provided (used) by operations: Net income $  5,070"
    }
@@ -1648,14 +1648,14 @@
  {
   "id": "financebench_id_00080",
   "doc_name": "PAYPAL_2022_10K",
-  "n_chunks": 427,
+  "n_chunks": 436,
   "status": "covered",
-  "coverage": 0.978,
+  "coverage": 0.982,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.978,
-    "best_chunk_fraction": 0.667,
+    "coverage": 0.982,
+    "best_chunk_fraction": 0.671,
     "best_chunk_section": "AR",
     "preview": "PayPal Holdings, Inc. CONSOLIDATED BALANCE SHEETS   As of December 31, 2022 2021   (In millions, except par value) ASSETS Current assets: Cash and cash equivale"
    }
@@ -1664,14 +1664,14 @@
  {
   "id": "financebench_id_04980",
   "doc_name": "PEPSICO_2021_10K",
-  "n_chunks": 350,
+  "n_chunks": 360,
   "status": "covered",
   "coverage": 0.985,
   "excluded": false,
   "items": [
    {
     "coverage": 0.985,
-    "best_chunk_fraction": 0.434,
+    "best_chunk_fraction": 0.445,
     "best_chunk_section": "7",
     "preview": "Table of Contents Consolidated Statement of Cash Flows PepsiCo, Inc. and Subsidiaries Fiscal years ended December 25, 2021, December 26, 2020 and December 28, 2"
    }
@@ -1680,13 +1680,13 @@
  {
   "id": "financebench_id_01009",
   "doc_name": "PEPSICO_2022_10K",
-  "n_chunks": 348,
+  "n_chunks": 359,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.528,
+    "coverage": 0.557,
     "best_chunk_fraction": 0.401,
     "best_chunk_section": "1",
     "preview": "Forward-Looking Statements This Annual Report on Form 10-K contains statements reflecting our views about our future performance that constitute forward-looking"
@@ -1702,15 +1702,15 @@
  {
   "id": "financebench_id_00735",
   "doc_name": "PEPSICO_2022_10K",
-  "n_chunks": 348,
-  "status": "partial",
-  "coverage": 0.535,
+  "n_chunks": 359,
+  "status": "covered",
+  "coverage": 1.0,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.535,
-    "best_chunk_fraction": 0.254,
-    "best_chunk_section": "1A",
+    "coverage": 1.0,
+    "best_chunk_fraction": 1.0,
+    "best_chunk_section": "3",
     "preview": "Item 3. Legal Proceedings. We and our subsidiaries are party to a variety of litigation, claims, legal or regulatory proceedings, inquiries and investigations. "
    }
   ]
@@ -1718,14 +1718,14 @@
  {
   "id": "financebench_id_01328",
   "doc_name": "PEPSICO_2022_10K",
-  "n_chunks": 348,
+  "n_chunks": 359,
   "status": "covered",
-  "coverage": 0.983,
+  "coverage": 0.991,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.983,
-    "best_chunk_fraction": 0.764,
+    "coverage": 0.991,
+    "best_chunk_fraction": 0.817,
     "best_chunk_section": "7",
     "preview": "Note 3 Restructuring and Impairment Charges 2019 Multi-Year Productivity Plan We publicly announced a multi-year productivity plan on February 15, 2019 (2019 Pr"
    }
@@ -1734,7 +1734,7 @@
  {
   "id": "financebench_id_03620",
   "doc_name": "PEPSICO_2022_10K",
-  "n_chunks": 348,
+  "n_chunks": 359,
   "status": "covered",
   "coverage": 0.988,
   "excluded": false,
@@ -1747,7 +1747,7 @@
    },
    {
     "coverage": 0.986,
-    "best_chunk_fraction": 0.457,
+    "best_chunk_fraction": 0.458,
     "best_chunk_section": "7",
     "preview": "Table of Contents Consolidated Statement of Cash Flows PepsiCo, Inc. and Subsidiaries Fiscal years ended December 31, 2022, December 25, 2021 and December 26, 2"
    }
@@ -1756,7 +1756,7 @@
  {
   "id": "financebench_id_04481",
   "doc_name": "PEPSICO_2022_10K",
-  "n_chunks": 348,
+  "n_chunks": 359,
   "status": "covered",
   "coverage": 0.988,
   "excluded": false,
@@ -1769,7 +1769,7 @@
    },
    {
     "coverage": 0.986,
-    "best_chunk_fraction": 0.457,
+    "best_chunk_fraction": 0.458,
     "best_chunk_section": "7",
     "preview": "Table of Contents Consolidated Statement of Cash Flows PepsiCo, Inc. and Subsidiaries Fiscal years ended December 31, 2022, December 25, 2021 and December 26, 2"
    }
@@ -1778,7 +1778,7 @@
  {
   "id": "financebench_id_00302",
   "doc_name": "PFIZER_2021_10K",
-  "n_chunks": 502,
+  "n_chunks": 514,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -1794,14 +1794,14 @@
  {
   "id": "financebench_id_00702",
   "doc_name": "PFIZER_2021_10K",
-  "n_chunks": 502,
+  "n_chunks": 514,
   "status": "covered",
-  "coverage": 0.954,
+  "coverage": 1.0,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.954,
-    "best_chunk_fraction": 0.908,
+    "coverage": 1.0,
+    "best_chunk_fraction": 0.955,
     "best_chunk_section": "8",
     "preview": "Year Ended December 31, (MILLIONS, EXCEPT PER COMMON SHARE DATA) 2021 2020 2019 Revenues $ 81,288  $ 41,651  $ 40,905  Costs and expenses:     Cost of sales 30,"
    }
@@ -1810,13 +1810,13 @@
  {
   "id": "financebench_id_02416",
   "doc_name": "PFIZER_2021_10K",
-  "n_chunks": 502,
+  "n_chunks": 514,
   "status": "covered",
   "coverage": 0.993,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.978,
+    "coverage": 0.988,
     "best_chunk_fraction": 0.635,
     "best_chunk_section": "8",
     "preview": "Note 2. Acquisitions, Divestitures, Equity-Method Investments, Licensing Arrangements and Collaborative Arrangements A. Acquisitions Trillium On November 17, 20"
@@ -1832,15 +1832,15 @@
  {
   "id": "financebench_id_00746",
   "doc_name": "ULTABEAUTY_2023_10K",
-  "n_chunks": 246,
-  "status": "missing",
-  "coverage": 0.135,
+  "n_chunks": 261,
+  "status": "covered",
+  "coverage": 1.0,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.135,
-    "best_chunk_fraction": 0.043,
-    "best_chunk_section": "AR",
+    "coverage": 1.0,
+    "best_chunk_fraction": 1.0,
+    "best_chunk_section": "COVER",
     "preview": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, DC 20549 FORM 10-K  Annual Report Pursuant to Section 13 or 15(d) of the Securities Exchange Act of"
    }
   ]
@@ -1848,13 +1848,13 @@
  {
   "id": "financebench_id_00521",
   "doc_name": "ULTABEAUTY_2023_10K",
-  "n_chunks": 246,
+  "n_chunks": 261,
   "status": "covered",
-  "coverage": 0.963,
+  "coverage": 0.965,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.963,
+    "coverage": 0.965,
     "best_chunk_fraction": 0.36,
     "best_chunk_section": "AR",
     "preview": "Ulta Beauty, Inc. Consolidated Statements of Cash Flows Fiscal year ended January 28, January 29, January 30, (In thousands) 2023   2022   2021 Operating activi"
@@ -1864,14 +1864,14 @@
  {
   "id": "financebench_id_00859",
   "doc_name": "VERIZON_2021_10K",
-  "n_chunks": 397,
+  "n_chunks": 407,
   "status": "covered",
-  "coverage": 0.98,
+  "coverage": 0.982,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.98,
-    "best_chunk_fraction": 0.961,
+    "coverage": 0.982,
+    "best_chunk_fraction": 0.968,
     "best_chunk_section": "8",
     "preview": "Derivative Instruments  We enter into derivative transactions primarily to manage our exposure to fluctuations in foreign currency exchange rates and interest r"
    }
@@ -1880,7 +1880,7 @@
  {
   "id": "financebench_id_02024",
   "doc_name": "VERIZON_2021_10K",
-  "n_chunks": 397,
+  "n_chunks": 407,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
@@ -1902,14 +1902,14 @@
  {
   "id": "financebench_id_00216",
   "doc_name": "VERIZON_2022_10K",
-  "n_chunks": 394,
+  "n_chunks": 405,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
   "items": [
    {
     "coverage": 1.0,
-    "best_chunk_fraction": 0.524,
+    "best_chunk_fraction": 0.531,
     "best_chunk_section": "8",
     "preview": "Consolidated Balance Sheets  Verizon Communications Inc. and Subsidiaries  (dollars in millions, except per share amounts)  At December 31, 2022 2021  Assets  C"
    }
@@ -1918,20 +1918,20 @@
  {
   "id": "financebench_id_00215",
   "doc_name": "VERIZON_2022_10K",
-  "n_chunks": 394,
+  "n_chunks": 405,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
   "items": [
    {
     "coverage": 1.0,
-    "best_chunk_fraction": 0.63,
+    "best_chunk_fraction": 0.632,
     "best_chunk_section": "8",
     "preview": "Consolidated Balance Sheets  Verizon Communications Inc. and Subsidiaries  (dollars in millions, except per share amounts)  At December 31, 2022 2021  Assets  C"
    },
    {
-    "coverage": 0.953,
-    "best_chunk_fraction": 0.907,
+    "coverage": 0.968,
+    "best_chunk_fraction": 0.919,
     "best_chunk_section": "7",
     "preview": "Consolidated Operating Revenues  (dollars in millions)  Increase/(Decrease)  Years Ended December 31, 2022 2021  2022 vs. 2021  Consumer $ 103,506  $ 95,300 $  "
    }
@@ -1940,14 +1940,14 @@
  {
   "id": "financebench_id_00566",
   "doc_name": "VERIZON_2022_10K",
-  "n_chunks": 394,
+  "n_chunks": 405,
   "status": "covered",
-  "coverage": 0.949,
+  "coverage": 0.988,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.949,
-    "best_chunk_fraction": 0.782,
+    "coverage": 0.988,
+    "best_chunk_fraction": 0.822,
     "best_chunk_section": "8",
     "preview": "At December 31, Maturities  Interest  Rates % 2022 2021  Verizon Communications < 5 Years 0.75 - 5.82 $  23,929  $  18,406  5-10 Years 1.50 - 7.88 42,637  43,22"
    }
@@ -1956,14 +1956,14 @@
  {
   "id": "financebench_id_06247",
   "doc_name": "WALMART_2018_10K",
-  "n_chunks": 279,
+  "n_chunks": 305,
   "status": "covered",
   "coverage": 1.0,
   "excluded": false,
   "items": [
    {
     "coverage": 1.0,
-    "best_chunk_fraction": 0.874,
+    "best_chunk_fraction": 0.883,
     "best_chunk_section": "8",
     "preview": "Walmart Inc. Consolidated Statements of Income     Fiscal Years Ended January 31, (Amounts in millions, except per share data)   2018   2017   2016 Revenues:   "
    },
@@ -1978,14 +1978,14 @@
  {
   "id": "financebench_id_04784",
   "doc_name": "WALMART_2019_10K",
-  "n_chunks": 273,
-  "status": "partial",
-  "coverage": 0.744,
+  "n_chunks": 292,
+  "status": "covered",
+  "coverage": 0.988,
   "excluded": false,
   "items": [
    {
-    "coverage": 0.744,
-    "best_chunk_fraction": 0.647,
+    "coverage": 0.988,
+    "best_chunk_fraction": 0.818,
     "best_chunk_section": "8",
     "preview": "WalmartInc. ConsolidatedStatementsofIncome     FiscalYearsEndedJanuary31, (Amounts in millions, except per share data)   2019   2018   2017 Revenues:       Net "
    }
@@ -1994,14 +1994,14 @@
  {
   "id": "financebench_id_06741",
   "doc_name": "WALMART_2020_10K",
-  "n_chunks": 269,
+  "n_chunks": 288,
   "status": "covered",
   "coverage": 0.994,
   "excluded": false,
   "items": [
    {
     "coverage": 0.994,
-    "best_chunk_fraction": 0.816,
+    "best_chunk_fraction": 0.82,
     "best_chunk_section": "8",
     "preview": "Walmart Inc. Consolidated Statements of Income     Fiscal Years Ended January 31, (Amounts in millions, except per share data)   2020   2019   2018 Revenues:   "
    },

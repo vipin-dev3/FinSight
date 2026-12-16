@@ -9,6 +9,15 @@ _COMMA_IN_NUMBER = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
 _TOKEN = re.compile(r"[a-z0-9]+(?:\.[0-9]+)?")
 
 
+def squash(text: str) -> str:
+    """Lower-case text reduced to letters and digits only (no spaces, no punctuation).
+
+    PDF extraction often glues words together ("Cashandcashequivalents"), while HTML keeps
+    the spaces. After squashing, both give the same string.
+    """
+    return re.sub(r"[^a-z0-9]", "", _COMMA_IN_NUMBER.sub("", text.lower()))
+
+
 def tokenize(text: str) -> list[str]:
     """Lower-case alphanumeric tokens with thousands separators removed.
 
