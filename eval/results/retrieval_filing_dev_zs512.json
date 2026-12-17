@@ -1,0 +1,198 @@
+{
+ "hybrid_clean": {
+  "n": 54,
+  "recall": {
+   "1": 0.3148148148148148,
+   "3": 0.5555555555555556,
+   "5": 0.5740740740740741,
+   "10": 0.6666666666666666,
+   "20": 0.7962962962962963,
+   "50": 0.8703703703703703
+  },
+  "recall_ci": {
+   "1": [
+    0.18518518518518517,
+    0.4444444444444444
+   ],
+   "3": [
+    0.42592592592592593,
+    0.6851851851851852
+   ],
+   "5": [
+    0.4444444444444444,
+    0.7037037037037037
+   ],
+   "10": [
+    0.5370370370370371,
+    0.7962962962962963
+   ],
+   "20": [
+    0.6851851851851852,
+    0.9074074074074074
+   ],
+   "50": [
+    0.7777777777777778,
+    0.9444444444444444
+   ]
+  },
+  "mrr": 0.46238430317717627,
+  "mrr_ci": [
+   0.35509011771335464,
+   0.5734134762937222
+  ],
+  "ranks": {
+   "financebench_id_00499": null,
+   "financebench_id_01226": null,
+   "financebench_id_01865": null,
+   "financebench_id_02987": 1,
+   "financebench_id_07966": 10,
+   "financebench_id_04735": 1,
+   "financebench_id_07507": 23,
+   "financebench_id_03856": 1,
+   "financebench_id_00438": 12,
+   "financebench_id_00591": 29,
+   "financebench_id_08286": 2,
+   "financebench_id_03882": 2,
+   "financebench_id_00799": 6,
+   "financebench_id_01079": 43,
+   "financebench_id_01148": 2,
+   "financebench_id_00684": 2,
+   "financebench_id_05718": 2,
+   "financebench_id_04254": 1,
+   "financebench_id_00070": 6,
+   "financebench_id_02608": 2,
+   "financebench_id_00685": 15,
+   "financebench_id_01077": 17,
+   "financebench_id_01275": 2,
+   "financebench_id_10285": 1,
+   "financebench_id_03473": 1,
+   "financebench_id_09724": 1,
+   "financebench_id_06272": 1,
+   "financebench_id_04209": 1,
+   "financebench_id_03471": 2,
+   "financebench_id_04854": 1,
+   "financebench_id_10136": 1,
+   "financebench_id_00956": 6,
+   "financebench_id_00669": null,
+   "financebench_id_00711": 14,
+   "financebench_id_03849": 1,
+   "financebench_id_01254": 1,
+   "financebench_id_04458": 2,
+   "financebench_id_03282": 1,
+   "financebench_id_04080": 1,
+   "financebench_id_01163": 13,
+   "financebench_id_04980": 2,
+   "financebench_id_01009": 3,
+   "financebench_id_00735": null,
+   "financebench_id_01328": 6,
+   "financebench_id_03620": 1,
+   "financebench_id_04481": 4,
+   "financebench_id_00746": 1,
+   "financebench_id_00521": 37,
+   "financebench_id_00859": 2,
+   "financebench_id_02024": null,
+   "financebench_id_00216": 12,
+   "financebench_id_00215": 20,
+   "financebench_id_00566": null,
+   "financebench_id_06741": 2
+  }
+ },
+ "hybrid_clean+zs512": {
+  "n": 54,
+  "recall": {
+   "1": 0.18518518518518517,
+   "3": 0.4074074074074074,
+   "5": 0.4444444444444444,
+   "10": 0.6481481481481481,
+   "20": 0.7592592592592593,
+   "50": 0.8703703703703703
+  },
+  "recall_ci": {
+   "1": [
+    0.09259259259259259,
+    0.2962962962962963
+   ],
+   "3": [
+    0.2777777777777778,
+    0.5370370370370371
+   ],
+   "5": [
+    0.3148148148148148,
+    0.5740740740740741
+   ],
+   "10": [
+    0.5185185185185185,
+    0.7777777777777778
+   ],
+   "20": [
+    0.6481481481481481,
+    0.8703703703703703
+   ],
+   "50": [
+    0.7777777777777778,
+    0.9444444444444444
+   ]
+  },
+  "mrr": 0.3265400187701558,
+  "mrr_ci": [
+   0.2361993858620828,
+   0.4185411944583717
+  ],
+  "ranks": {
+   "financebench_id_00499": null,
+   "financebench_id_01226": null,
+   "financebench_id_01865": null,
+   "financebench_id_02987": 7,
+   "financebench_id_07966": 4,
+   "financebench_id_04735": 7,
+   "financebench_id_07507": 19,
+   "financebench_id_03856": 9,
+   "financebench_id_00438": 3,
+   "financebench_id_00591": 6,
+   "financebench_id_08286": 6,
+   "financebench_id_03882": 3,
+   "financebench_id_00799": 31,
+   "financebench_id_01079": 35,
+   "financebench_id_01148": 1,
+   "financebench_id_00684": 4,
+   "financebench_id_05718": 1,
+   "financebench_id_04254": 1,
+   "financebench_id_00070": 38,
+   "financebench_id_02608": 2,
+   "financebench_id_00685": 14,
+   "financebench_id_01077": 1,
+   "financebench_id_01275": 2,
+   "financebench_id_10285": 2,
+   "financebench_id_03473": 3,
+   "financebench_id_09724": 11,
+   "financebench_id_06272": 2,
+   "financebench_id_04209": 1,
+   "financebench_id_03471": 7,
+   "financebench_id_04854": 10,
+   "financebench_id_10136": 3,
+   "financebench_id_00956": 9,
+   "financebench_id_00669": null,
+   "financebench_id_00711": 11,
+   "financebench_id_03849": 7,
+   "financebench_id_01254": 2,
+   "financebench_id_04458": 3,
+   "financebench_id_03282": 1,
+   "financebench_id_04080": 9,
+   "financebench_id_01163": 12,
+   "financebench_id_04980": 2,
+   "financebench_id_01009": 1,
+   "financebench_id_00735": null,
+   "financebench_id_01328": 1,
+   "financebench_id_03620": 3,
+   "financebench_id_04481": 14,
+   "financebench_id_00746": 1,
+   "financebench_id_00521": 33,
+   "financebench_id_00859": 1,
+   "financebench_id_02024": null,
+   "financebench_id_00216": 46,
+   "financebench_id_00215": 35,
+   "financebench_id_00566": null,
+   "financebench_id_06741": 6
+  }
+ }
+}

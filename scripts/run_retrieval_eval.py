@@ -59,6 +59,8 @@ def main() -> None:
     parser.add_argument("--split", choices=["dev", "test", "all"], default="all")
     parser.add_argument("--rerank", help="cross-encoder name or directory")
     parser.add_argument("--rerank-label", default="rr", help="suffix of reranked variants")
+    parser.add_argument("--rerank-max-length", type=int, default=512)
+    parser.add_argument("--rerank-blend", choices=["none", "rrf"], default="none")
     parser.add_argument("--baseline", default="hybrid_clean", help="compare against this")
     parser.add_argument("--ks", type=int, nargs="+", default=[1, 3, 5, 10, 20, 50])
     parser.add_argument("--out", default=None)
@@ -110,10 +112,15 @@ def main() -> None:
 
     names = list(args.retrievers)
     if args.rerank:
-        scorer = CrossEncoderScorer(args.rerank)
+        scorer = CrossEncoderScorer(args.rerank, max_length=args.rerank_max_length)
         for base in [n for n in args.retrievers if n in ("dense", "hybrid_clean")]:
             label = f"{base}+{args.rerank_label}"
-            available[label] = RerankingRetriever(available[base], scorer, candidates=max(args.ks))
+            available[label] = RerankingRetriever(
+                available[base],
+                scorer,
+                candidates=max(args.ks),
+                blend=args.rerank_blend,
+            )
             names.append(label)
 
     results = {}

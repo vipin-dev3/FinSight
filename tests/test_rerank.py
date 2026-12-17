@@ -56,3 +56,24 @@ def test_fetches_candidates_not_k_from_the_base_and_passes_filters() -> None:
 
 def test_empty_candidate_list() -> None:
     assert RerankingRetriever(FixedRetriever([]), KeywordScorer()).search("q", k=3) == []
+
+
+class ReverseScorer:
+    """Prefers the candidates the base retriever ranked last."""
+
+    def score(self, query: str, passages: Sequence[str]) -> list[float]:
+        return [float(i) for i in range(len(passages))]
+
+
+def test_rrf_blend_mixes_base_and_reranker_orders() -> None:
+    base = FixedRetriever([hit("a", "x"), hit("b", "y"), hit("c", "z")])
+    pure = RerankingRetriever(base, ReverseScorer()).search("q", k=3)
+    blended = RerankingRetriever(base, ReverseScorer(), blend="rrf").search("q", k=3)
+    assert [h.id for h in pure] == ["c", "b", "a"]
+    assert [h.id for h in blended] == ["a", "c", "b"]  # a and c tie, b (middle in both) trails
+    assert {h.id for h in blended} == {"a", "b", "c"}
+
+
+def test_rrf_blend_respects_k() -> None:
+    base = FixedRetriever([hit("a", "x"), hit("b", "y"), hit("c", "z")])
+    assert len(RerankingRetriever(base, ReverseScorer(), blend="rrf").search("q", k=2)) == 2
