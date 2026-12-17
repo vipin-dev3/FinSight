@@ -51,6 +51,14 @@ class RetrievalResult:
     mrr_ci: tuple[float, float] = (0.0, 0.0)
     ranks: dict[str, int | None] = field(default_factory=dict)
 
+    def recall_values(self, k: int) -> list[float]:
+        """Per-question 1.0 / 0.0 for "hit within the top k", in question order."""
+        return [1.0 if r is not None and r <= k else 0.0 for r in self.ranks.values()]
+
+    def rr_values(self) -> list[float]:
+        """Per-question reciprocal rank, in question order."""
+        return reciprocal_ranks(list(self.ranks.values()), max(self.ks))
+
     def to_dict(self) -> dict[str, Any]:
         """JSON-friendly form."""
         return {

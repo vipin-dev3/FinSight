@@ -104,3 +104,10 @@ def test_dev_test_split_partitions_by_filing() -> None:
 def test_unknown_split_is_rejected() -> None:
     with pytest.raises(ValueError):
         split_questions([], "validation")
+
+
+def test_per_question_values_follow_question_order() -> None:
+    result = evaluate(QUESTIONS, scripted(), ks=(1, 3))
+    assert result.recall_values(1) == [0.0, 0.0, 1.0]
+    assert result.recall_values(3) == [1.0, 0.0, 1.0]
+    assert result.rr_values() == [0.5, 0.0, 1.0]

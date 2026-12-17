@@ -44,3 +44,23 @@ def bootstrap_ci(
     low = means[int((alpha / 2) * n_resamples)]
     high = means[min(n_resamples - 1, int((1 - alpha / 2) * n_resamples))]
     return (low, high)
+
+
+def paired_bootstrap(
+    a: Sequence[float],
+    b: Sequence[float],
+    *,
+    n_resamples: int = 2000,
+    alpha: float = 0.05,
+    seed: int = 0,
+) -> tuple[float, float, float]:
+    """Mean of ``a - b`` per question with a bootstrap interval (resampling questions).
+
+    Use it to compare two retrievers on the SAME questions. If the interval excludes 0, the
+    difference is unlikely to be noise; if it contains 0, it is not established.
+    """
+    diffs = [x - y for x, y in zip(a, b, strict=True)]
+    if not diffs:
+        return (0.0, 0.0, 0.0)
+    low, high = bootstrap_ci(diffs, n_resamples=n_resamples, alpha=alpha, seed=seed)
+    return (sum(diffs) / len(diffs), low, high)

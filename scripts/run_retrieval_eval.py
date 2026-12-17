@@ -22,8 +22,11 @@ from finsight.benchmark.financebench import (
     tenk_docs_with_questions,
 )
 from finsight.config import get_settings
+from finsight.eval.metrics import paired_bootstrap
 from finsight.eval.retrieval_eval import EvalQuestion, evaluate, split_questions
 from finsight.ingestion.indexer import SentenceTransformerEmbedder, VectorIndex
+from finsight.rerank.retriever import RerankingRetriever
+from finsight.rerank.scorer import CrossEncoderScorer
 from finsight.retrieval.query import clean_query
 from finsight.retrieval.retrievers import Bm25Retriever, HybridRetriever
 from finsight.retrieval.types import Retriever
@@ -54,6 +57,9 @@ def main() -> None:
     ]
     parser.add_argument("--retrievers", nargs="+", default=default_retrievers)
     parser.add_argument("--split", choices=["dev", "test", "all"], default="all")
+    parser.add_argument("--rerank", help="cross-encoder name or directory")
+    parser.add_argument("--rerank-label", default="rr", help="suffix of reranked variants")
+    parser.add_argument("--baseline", default="hybrid_clean", help="compare against this")
     parser.add_argument("--ks", type=int, nargs="+", default=[1, 3, 5, 10, 20, 50])
     parser.add_argument("--out", default=None)
     args = parser.parse_args()
@@ -102,8 +108,16 @@ def main() -> None:
         "hybrid_clean_w3": HybridRetriever(dense, sparse_clean, weights=(3.0, 1.0)),
     }
 
+    names = list(args.retrievers)
+    if args.rerank:
+        scorer = CrossEncoderScorer(args.rerank)
+        for base in [n for n in args.retrievers if n in ("dense", "hybrid_clean")]:
+            label = f"{base}+{args.rerank_label}"
+            available[label] = RerankingRetriever(available[base], scorer, candidates=max(args.ks))
+            names.append(label)
+
     results = {}
-    for name in args.retrievers:
+    for name in names:
         results[name] = evaluate(
             questions,
             available[name],
@@ -118,7 +132,21 @@ def main() -> None:
         low, high = res.recall_ci.get(5, (0.0, 0.0))
         print(f"{name:16} {recalls}  {res.mrr:.3f}   (R@5 95% CI {low:.2f}-{high:.2f}, n={res.n})")
 
-    out = Path(args.out or f"eval/results/retrieval_{args.setting}_{args.split}.json")
+    if args.baseline in results:
+        base = results[args.baseline]
+        print(f"\npaired difference versus {args.baseline} (mean, 95% CI; CI excluding 0 = real)")
+        for name, res in results.items():
+            if name == args.baseline:
+                continue
+            r5 = paired_bootstrap(res.recall_values(5), base.recall_values(5))
+            mrr = paired_bootstrap(res.rr_values(), base.rr_values())
+            print(
+                f"{name:22} R@5 {r5[0]:+.3f} ({r5[1]:+.3f}, {r5[2]:+.3f})   "
+                f"MRR {mrr[0]:+.3f} ({mrr[1]:+.3f}, {mrr[2]:+.3f})"
+            )
+
+    suffix = f"_{args.rerank_label}" if args.rerank else ""
+    out = Path(args.out or f"eval/results/retrieval_{args.setting}_{args.split}{suffix}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(
         json.dumps({n: r.to_dict() for n, r in results.items()}, indent=1), encoding="utf-8"
