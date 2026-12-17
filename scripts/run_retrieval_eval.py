@@ -1,7 +1,8 @@
 """Evaluate dense, BM25 and hybrid retrieval on the FinanceBench 10-K questions.
 
 Usage:
-    python scripts/run_retrieval_eval.py                 # filing setting (question's filing known)
+    python scripts/run_retrieval_eval.py --split dev     # tune choices on the dev half only
+    python scripts/run_retrieval_eval.py --split test    # report on the held-out half, once
     python scripts/run_retrieval_eval.py --setting open  # search all filings
 """
 
@@ -21,8 +22,9 @@ from finsight.benchmark.financebench import (
     tenk_docs_with_questions,
 )
 from finsight.config import get_settings
-from finsight.eval.retrieval_eval import EvalQuestion, evaluate
+from finsight.eval.retrieval_eval import EvalQuestion, evaluate, split_questions
 from finsight.ingestion.indexer import SentenceTransformerEmbedder, VectorIndex
+from finsight.retrieval.query import clean_query
 from finsight.retrieval.retrievers import Bm25Retriever, HybridRetriever
 from finsight.retrieval.types import Retriever
 
@@ -41,7 +43,18 @@ def main() -> None:
     parser.add_argument("--include-uncovered", action="store_true")
     parser.add_argument("--collection", default="financebench")
     parser.add_argument("--setting", choices=["filing", "open"], default="filing")
-    parser.add_argument("--retrievers", nargs="+", default=["dense", "bm25", "hybrid"])
+    default_retrievers = [
+        "dense",
+        "bm25",
+        "bm25_clean",
+        "hybrid",
+        "hybrid_clean",
+        "hybrid_clean_w2",
+        "hybrid_clean_w3",
+    ]
+    parser.add_argument("--retrievers", nargs="+", default=default_retrievers)
+    parser.add_argument("--split", choices=["dev", "test", "all"], default="all")
+    parser.add_argument("--ks", type=int, nargs="+", default=[1, 3, 5, 10, 20, 50])
     parser.add_argument("--out", default=None)
     args = parser.parse_args()
 
@@ -68,33 +81,44 @@ def main() -> None:
         and any(e.text for e in q.evidence)
         and (args.include_uncovered or q.id in covered)
     ]
-    print(f"{len(questions)} questions, setting={args.setting}")
+    questions = split_questions(questions, args.split)
+    print(f"{len(questions)} questions, setting={args.setting}, split={args.split}")
 
     dense = VectorIndex(
         settings.data_dir / "chroma",
         SentenceTransformerEmbedder(settings.embedding_model),
         collection=args.collection,
     )
-    sparse = Bm25Retriever(dense.get_chunks())
+    chunks = dense.get_chunks()
+    sparse = Bm25Retriever(chunks)
+    sparse_clean = Bm25Retriever(chunks, query_fn=clean_query)
     available: dict[str, Retriever] = {
         "dense": dense,
         "bm25": sparse,
+        "bm25_clean": sparse_clean,
         "hybrid": HybridRetriever(dense, sparse),
+        "hybrid_clean": HybridRetriever(dense, sparse_clean),
+        "hybrid_clean_w2": HybridRetriever(dense, sparse_clean, weights=(2.0, 1.0)),
+        "hybrid_clean_w3": HybridRetriever(dense, sparse_clean, weights=(3.0, 1.0)),
     }
 
     results = {}
     for name in args.retrievers:
         results[name] = evaluate(
-            questions, available[name], filter_to_filing=args.setting == "filing"
+            questions,
+            available[name],
+            ks=args.ks,
+            filter_to_filing=args.setting == "filing",
         )
 
-    print(f"\n{'retriever':10} " + " ".join(f"R@{k:<3}" for k in (1, 3, 5, 10, 20)) + "   MRR")
+    header = " ".join(f"R@{k:<3}" for k in args.ks)
+    print(f"\n{'retriever':16} {header}   MRR")
     for name, res in results.items():
-        recalls = " ".join(f"{res.recall[k]:.2f} " for k in (1, 3, 5, 10, 20))
-        low, high = res.recall_ci[5]
-        print(f"{name:10} {recalls}  {res.mrr:.3f}   (R@5 95% CI {low:.2f}-{high:.2f}, n={res.n})")
+        recalls = " ".join(f"{res.recall[k]:.2f} " for k in args.ks)
+        low, high = res.recall_ci.get(5, (0.0, 0.0))
+        print(f"{name:16} {recalls}  {res.mrr:.3f}   (R@5 95% CI {low:.2f}-{high:.2f}, n={res.n})")
 
-    out = Path(args.out or f"eval/results/retrieval_{args.setting}.json")
+    out = Path(args.out or f"eval/results/retrieval_{args.setting}_{args.split}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(
         json.dumps({n: r.to_dict() for n, r in results.items()}, indent=1), encoding="utf-8"

@@ -92,3 +92,31 @@ def test_hybrid_fuses_dense_and_sparse() -> None:
 def test_hybrid_respects_k() -> None:
     hybrid = HybridRetriever(FixedRetriever(["a", "b"]), FixedRetriever(["b", "c"]))
     assert len(hybrid.search("q", k=2)) == 2
+
+
+def test_weighted_rrf_prefers_the_heavier_ranking() -> None:
+    first = ["a", "b"]
+    second = ["b", "a"]
+    assert fuse_rrf([first, second], weights=[3.0, 1.0])[0][0] == "a"
+    assert fuse_rrf([first, second], weights=[1.0, 3.0])[0][0] == "b"
+    assert fuse_rrf([first, second])[0][0] == "a"  # equal weights: tie broken by id
+
+
+def test_hybrid_weights_change_the_winner() -> None:
+    dense = FixedRetriever(["x", "y"])
+    sparse = FixedRetriever(["y", "x"])
+    assert HybridRetriever(dense, sparse, weights=(3.0, 1.0)).search("q", k=1)[0].id == "x"
+    assert HybridRetriever(dense, sparse, weights=(1.0, 3.0)).search("q", k=1)[0].id == "y"
+
+
+def test_bm25_retriever_applies_the_query_function() -> None:
+    chunks = [
+        hit("good", "revenue growth asia segment"),
+        hit("noise", "answer the question please"),
+    ]
+    plain = Bm25Retriever(chunks).search("please answer the question about revenue", k=1)
+    cleaned = Bm25Retriever(chunks, query_fn=lambda q: "revenue").search(
+        "please answer the question about revenue", k=1
+    )
+    assert plain[0].id == "noise"
+    assert cleaned[0].id == "good"

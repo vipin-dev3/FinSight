@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import zlib
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Any
@@ -20,6 +21,22 @@ class EvalQuestion:
     ticker: str
     fiscal_year: int
     evidence: tuple[str, ...]
+
+
+def split_questions(questions: Sequence[EvalQuestion], part: str) -> list[EvalQuestion]:
+    """Deterministic dev/test split by filing, so no filing has questions in both halves.
+
+    Tune choices (query cleaning, fusion weights) on ``dev`` only, then report on ``test``.
+    ``all`` returns every question.
+    """
+    if part == "all":
+        return list(questions)
+    if part not in ("dev", "test"):
+        raise ValueError(f"unknown split: {part!r}")
+    wanted = 0 if part == "dev" else 1
+    return [
+        q for q in questions if zlib.crc32(f"{q.ticker}:{q.fiscal_year}".encode()) % 2 == wanted
+    ]
 
 
 @dataclass

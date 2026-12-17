@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from finsight.eval.retrieval_eval import EvalQuestion, evaluate
+import pytest
+
+from finsight.eval.retrieval_eval import EvalQuestion, evaluate, split_questions
 from finsight.retrieval.types import SearchHit
 
 GOLD_TEXT = "net interest income increased driven by higher markets net interest income"
@@ -72,3 +74,33 @@ def test_result_is_json_friendly() -> None:
     data = evaluate(QUESTIONS, scripted(), ks=(1, 3)).to_dict()
     assert set(data) == {"n", "recall", "recall_ci", "mrr", "mrr_ci", "ranks"}
     assert data["recall"]["3"] == 2 / 3
+
+
+def test_dev_test_split_partitions_by_filing() -> None:
+    questions = [
+        EvalQuestion(f"q{i}", "q", ticker, year, ("e",))
+        for i, (ticker, year) in enumerate(
+            [
+                ("AAA", 2020),
+                ("AAA", 2020),
+                ("BBB", 2021),
+                ("CCC", 2022),
+                ("DDD", 2019),
+                ("DDD", 2019),
+            ]
+        )
+    ]
+    dev = split_questions(questions, "dev")
+    test = split_questions(questions, "test")
+    assert len(dev) + len(test) == len(questions)
+    assert not {q.id for q in dev} & {q.id for q in test}
+    dev_filings = {(q.ticker, q.fiscal_year) for q in dev}
+    test_filings = {(q.ticker, q.fiscal_year) for q in test}
+    assert not dev_filings & test_filings  # a filing never appears in both halves
+    assert split_questions(questions, "all") == questions
+    assert split_questions(questions, "dev") == dev  # deterministic
+
+
+def test_unknown_split_is_rejected() -> None:
+    with pytest.raises(ValueError):
+        split_questions([], "validation")

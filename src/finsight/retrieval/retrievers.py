@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 from finsight.retrieval.bm25 import BM25
 from finsight.retrieval.types import Retriever, SearchHit
@@ -12,7 +12,14 @@ from finsight.textutil import tokenize
 class Bm25Retriever:
     """Keyword retriever over an in-memory list of chunks."""
 
-    def __init__(self, chunks: Sequence[SearchHit]) -> None:
+    def __init__(
+        self,
+        chunks: Sequence[SearchHit],
+        *,
+        query_fn: Callable[[str], str] | None = None,
+    ) -> None:
+        """Index ``chunks``; ``query_fn`` (for example clean_query) rewrites each query."""
+        self._query_fn = query_fn or (lambda q: q)
         self._chunks = list(chunks)
         self._bm25 = BM25([tokenize(c.text) for c in self._chunks])
 
@@ -33,7 +40,8 @@ class Bm25Retriever:
             meta = self._chunks[index].metadata
             return all(meta.get(key) == value for key, value in wanted.items())
 
-        ranked = self._bm25.top(tokenize(query), k, allowed=allowed if wanted else None)
+        tokens = tokenize(self._query_fn(query))
+        ranked = self._bm25.top(tokens, k, allowed=allowed if wanted else None)
         return [
             SearchHit(
                 id=self._chunks[i].id,
@@ -45,16 +53,22 @@ class Bm25Retriever:
         ]
 
 
-def fuse_rrf(rankings: Sequence[Sequence[str]], *, rrf_k: int = 60) -> list[tuple[str, float]]:
-    """Reciprocal Rank Fusion: score(d) = sum over rankings of 1 / (rrf_k + rank(d)).
+def fuse_rrf(
+    rankings: Sequence[Sequence[str]],
+    *,
+    rrf_k: int = 60,
+    weights: Sequence[float] | None = None,
+) -> list[tuple[str, float]]:
+    """Reciprocal Rank Fusion: score(d) = sum over rankings of weight / (rrf_k + rank(d)).
 
     Ranks start at 1. Only ranks matter, so BM25 scores and cosine similarities (which live
     on different scales) can be combined without any normalisation.
     """
+    weights = weights if weights is not None else [1.0] * len(rankings)
     scores: dict[str, float] = {}
-    for ranking in rankings:
+    for weight, ranking in zip(weights, rankings, strict=True):
         for rank, doc_id in enumerate(ranking, start=1):
-            scores[doc_id] = scores.get(doc_id, 0.0) + 1.0 / (rrf_k + rank)
+            scores[doc_id] = scores.get(doc_id, 0.0) + weight / (rrf_k + rank)
     return sorted(scores.items(), key=lambda item: (-item[1], item[0]))
 
 
@@ -68,7 +82,10 @@ class HybridRetriever:
         *,
         candidate_k: int = 50,
         rrf_k: int = 60,
+        weights: tuple[float, float] = (1.0, 1.0),
     ) -> None:
+        """``weights`` are the (dense, sparse) weights of the fusion."""
+        self._weights = weights
         self._dense = dense
         self._sparse = sparse
         self._candidate_k = candidate_k
@@ -90,7 +107,9 @@ class HybridRetriever:
             for r in (self._dense, self._sparse)
         ]
         by_id = {hit.id: hit for hits in reversed(lists) for hit in hits}
-        fused = fuse_rrf([[h.id for h in hits] for hits in lists], rrf_k=self._rrf_k)
+        fused = fuse_rrf(
+            [[h.id for h in hits] for hits in lists], rrf_k=self._rrf_k, weights=self._weights
+        )
         return [
             SearchHit(
                 id=doc_id,
